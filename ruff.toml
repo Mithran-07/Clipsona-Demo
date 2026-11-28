@@ -1,0 +1,13 @@
+target-version = "py311"
+line-length = 120
+src = ["backend", "scripts"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "B008",  # FastAPI's File()/Depends() defaults are the idiom
+  "E501",  # long prompt strings are fine
+]
+
+[lint.isort]
+known-first-party = ["cutback", "_synth"]

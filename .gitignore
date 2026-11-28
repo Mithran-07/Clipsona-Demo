@@ -1,0 +1,29 @@
+# Secrets: never commit real keys
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Runtime output (cached demo job is kept locally, not committed)
+jobs/
+
+# Generated media
+samples/media/
+assets/music/*.wav
+assets/music/index.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+
+# Music analysis cache
+assets/music/.cache/

@@ -1,0 +1,27 @@
+# =====================================================================
+# Cutback backend: runtime dependencies (Python 3.11)
+# Install:  uv pip install -r requirements.txt
+# Exact versions that were tested live in requirements.lock.txt
+# System dependency (not pip): ffmpeg + ffprobe on PATH
+# =====================================================================
+
+# --- Web API ---
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.18      # multipart file uploads
+pydantic>=2.9
+pydantic-settings>=2.6        # typed settings from .env.local
+python-dotenv>=1.0
+
+# --- AI model ---
+google-genai>=1.0             # Gemini Flash: style, clip understanding, edit planning
+
+# --- Video / audio analysis ---
+scenedetect>=0.6.5            # cut detection in reference reels
+opencv-python-headless>=4.10  # video backend for PySceneDetect
+librosa>=0.10.2               # BPM + beat times
+soundfile>=0.12               # audio I/O for librosa
+numpy>=1.26
+
+# --- Render helpers ---
+Pillow>=10.4                  # caption images overlaid by ffmpeg

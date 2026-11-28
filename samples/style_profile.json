@@ -1,0 +1,15 @@
+{
+  "avg_shot_sec": 0.9,
+  "cuts_per_10s": 11,
+  "bpm": 124,
+  "cuts_on_beat_pct": 78,
+  "hook": "Action shot in the first second, no intro",
+  "captions": {"style": "short bold", "position": "center", "per_10s": 3},
+  "summary": "Fast beat-synced cuts, action-first hook, short bold captions",
+  "avg_duration_sec": 18,
+  "bpm_source": "reference_audio",
+  "per_reference": [
+    {"name": "ref_fast.mp4", "duration_sec": 17.4, "shots": 19, "avg_shot_sec": 0.92, "cuts_per_10s": 10.3, "bpm": 124, "cuts_on_beat_pct": 79},
+    {"name": "ref_fast_2.mp4", "duration_sec": 18.6, "shots": 21, "avg_shot_sec": 0.88, "cuts_per_10s": 11.3, "bpm": 123, "cuts_on_beat_pct": 77}
+  ]
+}

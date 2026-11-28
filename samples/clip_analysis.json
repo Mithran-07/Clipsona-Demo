@@ -1,0 +1,10 @@
+[
+  {"clip": "clip_01.mp4", "duration_sec": 7.0, "description": "Wide shot of the stable at sunrise", "best_moment": [1.0, 2.6], "hook_score": 4, "quality": "soft, warm light"},
+  {"clip": "clip_02.mp4", "duration_sec": 6.0, "description": "Rider tightening the saddle, close-up on hands", "best_moment": [2.0, 3.2], "hook_score": 5, "quality": "sharp, well lit"},
+  {"clip": "clip_03.mp4", "duration_sec": 8.0, "description": "Horse galloping toward camera", "best_moment": [2.1, 3.4], "hook_score": 9, "quality": "sharp, well lit"},
+  {"clip": "clip_04.mp4", "duration_sec": 6.5, "description": "Slow-motion mane flying in the wind", "best_moment": [0.8, 2.4], "hook_score": 7, "quality": "sharp, backlit"},
+  {"clip": "clip_05.mp4", "duration_sec": 9.0, "description": "Group of riders on a forest trail", "best_moment": [3.0, 4.5], "hook_score": 6, "quality": "slightly shaky"},
+  {"clip": "clip_06.mp4", "duration_sec": 7.5, "description": "Jump over a log, side angle", "best_moment": [2.5, 3.6], "hook_score": 8, "quality": "sharp, fast motion"},
+  {"clip": "clip_07.mp4", "duration_sec": 6.0, "description": "Rider laughing, talking to camera", "best_moment": [1.2, 2.8], "hook_score": 5, "quality": "well lit, handheld"},
+  {"clip": "clip_08.mp4", "duration_sec": 8.5, "description": "Sunset silhouette walking back to the stable", "best_moment": [4.0, 6.0], "hook_score": 6, "quality": "low light, cinematic"}
+]

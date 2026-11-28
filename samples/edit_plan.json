@@ -1,0 +1,253 @@
+{
+  "music": "placeholder_124bpm.m4a",
+  "bpm": 124.0,
+  "music_offset": 0.021,
+  "total_sec": 17.419,
+  "segments": [
+    {
+      "order": 1,
+      "clip": "clip_03.mp4",
+      "in": 2.1,
+      "out": 3.068,
+      "on_beat": 0,
+      "reason": "Highest hook score (9/10) opens the reel, matching 'Action shot in the first second, no intro'",
+      "timeline_start": 0.0,
+      "beats": 2
+    },
+    {
+      "order": 2,
+      "clip": "clip_06.mp4",
+      "in": 2.5,
+      "out": 3.468,
+      "on_beat": 2,
+      "reason": "Jump over a log, side angle: high-energy moment, 2-beat cut keeps the 0.9s pacing",
+      "timeline_start": 0.968,
+      "beats": 2
+    },
+    {
+      "order": 3,
+      "clip": "clip_04.mp4",
+      "in": 0.8,
+      "out": 1.768,
+      "on_beat": 4,
+      "reason": "Slow-motion mane flying in the wind: high-energy moment, 2-beat cut keeps the 0.9s pacing",
+      "timeline_start": 1.935,
+      "beats": 2
+    },
+    {
+      "order": 4,
+      "clip": "clip_05.mp4",
+      "in": 3.0,
+      "out": 3.968,
+      "on_beat": 6,
+      "reason": "Group of riders on a forest trail: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 2.903,
+      "beats": 2
+    },
+    {
+      "order": 5,
+      "clip": "clip_08.mp4",
+      "in": 4.0,
+      "out": 4.968,
+      "on_beat": 8,
+      "reason": "Sunset silhouette walking back to the stable: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 3.871,
+      "beats": 2
+    },
+    {
+      "order": 6,
+      "clip": "clip_02.mp4",
+      "in": 2.0,
+      "out": 2.968,
+      "on_beat": 10,
+      "reason": "Rider tightening the saddle, close-up on hands: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 4.839,
+      "beats": 2
+    },
+    {
+      "order": 7,
+      "clip": "clip_07.mp4",
+      "in": 1.2,
+      "out": 2.168,
+      "on_beat": 12,
+      "reason": "Rider laughing, talking to camera: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 5.806,
+      "beats": 2
+    },
+    {
+      "order": 8,
+      "clip": "clip_01.mp4",
+      "in": 1.0,
+      "out": 1.968,
+      "on_beat": 14,
+      "reason": "Wide shot of the stable at sunrise: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 6.774,
+      "beats": 2
+    },
+    {
+      "order": 9,
+      "clip": "clip_06.mp4",
+      "in": 3.468,
+      "out": 4.436,
+      "on_beat": 16,
+      "reason": "Jump over a log, side angle: high-energy moment, 2-beat cut keeps the 0.9s pacing",
+      "timeline_start": 7.742,
+      "beats": 2
+    },
+    {
+      "order": 10,
+      "clip": "clip_04.mp4",
+      "in": 1.768,
+      "out": 3.703,
+      "on_beat": 18,
+      "reason": "Slow-motion mane flying in the wind: high-energy moment, 4-beat cut keeps the 0.9s pacing",
+      "timeline_start": 8.71,
+      "beats": 4
+    },
+    {
+      "order": 11,
+      "clip": "clip_05.mp4",
+      "in": 3.968,
+      "out": 4.936,
+      "on_beat": 22,
+      "reason": "Group of riders on a forest trail: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 10.645,
+      "beats": 2
+    },
+    {
+      "order": 12,
+      "clip": "clip_08.mp4",
+      "in": 4.968,
+      "out": 5.936,
+      "on_beat": 24,
+      "reason": "Sunset silhouette walking back to the stable: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 11.613,
+      "beats": 2
+    },
+    {
+      "order": 13,
+      "clip": "clip_02.mp4",
+      "in": 2.968,
+      "out": 3.936,
+      "on_beat": 26,
+      "reason": "Rider tightening the saddle, close-up on hands: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 12.581,
+      "beats": 2
+    },
+    {
+      "order": 14,
+      "clip": "clip_07.mp4",
+      "in": 2.168,
+      "out": 3.136,
+      "on_beat": 28,
+      "reason": "Rider laughing, talking to camera: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 13.548,
+      "beats": 2
+    },
+    {
+      "order": 15,
+      "clip": "clip_01.mp4",
+      "in": 1.968,
+      "out": 2.936,
+      "on_beat": 30,
+      "reason": "Wide shot of the stable at sunrise: 2-beat cut on the beat, keeps the 0.9s average shot",
+      "timeline_start": 14.516,
+      "beats": 2
+    },
+    {
+      "order": 16,
+      "clip": "clip_06.mp4",
+      "in": 4.435,
+      "out": 5.403,
+      "on_beat": 32,
+      "reason": "Jump over a log, side angle: high-energy moment, 2-beat cut keeps the 0.9s pacing",
+      "timeline_start": 15.484,
+      "beats": 2
+    },
+    {
+      "order": 17,
+      "clip": "clip_04.mp4",
+      "in": 3.703,
+      "out": 4.671,
+      "on_beat": 34,
+      "reason": "Slow-motion mane flying in the wind: high-energy moment, 2-beat cut keeps the 0.9s pacing",
+      "timeline_start": 16.452,
+      "beats": 2
+    }
+  ],
+  "captions": [
+    {
+      "text": "Horse galloping",
+      "start": 0.0,
+      "end": 2.903
+    },
+    {
+      "text": "Group of riders",
+      "start": 2.903,
+      "end": 5.806
+    },
+    {
+      "text": "Rider laughing talking",
+      "start": 5.806,
+      "end": 8.71
+    },
+    {
+      "text": "Slow-motion mane flying",
+      "start": 8.71,
+      "end": 11.71
+    },
+    {
+      "text": "Rider tightening",
+      "start": 12.581,
+      "end": 15.484
+    }
+  ],
+  "caption_style": {
+    "style": "short bold",
+    "position": "center",
+    "per_10s": 3.0
+  },
+  "style_match": {
+    "avg_shot_sec": 1.02,
+    "cuts_on_beat_pct": 100.0,
+    "checks": [
+      {
+        "label": "Average shot length",
+        "reference": "0.90s",
+        "output": "1.02s",
+        "pass": true
+      },
+      {
+        "label": "Cuts per 10 seconds",
+        "reference": "11.0",
+        "output": "9.2",
+        "pass": true
+      },
+      {
+        "label": "Cuts on the beat",
+        "reference": "78%",
+        "output": "100%",
+        "pass": true
+      },
+      {
+        "label": "Tempo",
+        "reference": "124 BPM",
+        "output": "124 BPM (placeholder_124bpm.m4a)",
+        "pass": true
+      },
+      {
+        "label": "Hook in the first second",
+        "reference": "Action shot in the first second, no intro",
+        "output": "clip_03.mp4 (hook 9/10) at 0.0s",
+        "pass": true
+      },
+      {
+        "label": "Captions per 10 seconds",
+        "reference": "3 (short bold, center)",
+        "output": "2.9",
+        "pass": true
+      }
+    ]
+  },
+  "planner": "heuristic"
+}
