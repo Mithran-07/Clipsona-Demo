@@ -2,6 +2,7 @@
 PY      := .venv/bin/python
 UV_PIP  := VIRTUAL_ENV=.venv uv pip
 API_ENV := PYTHONPATH=backend
+PROJECTS := assets/projects
 
 .PHONY: help setup lock api api-mock web build dev test lint sample-media music check-key save-demo clean-jobs
 
@@ -47,7 +48,7 @@ check-key: ## Verify GEMINI_API_KEY and model names with a tiny call
 
 save-demo: ## Cache a finished job as the stage demo: make save-demo JOB=<id>
 	@test -n "$(JOB)" || (echo "usage: make save-demo JOB=<job_id>" && exit 1)
-	rm -rf jobs/demo && cp -R jobs/$(JOB) jobs/demo && echo "Saved jobs/$(JOB) as jobs/demo"
+	rm -rf $(PROJECTS)/demo && cp -R $(PROJECTS)/$(JOB) $(PROJECTS)/demo && echo "Saved $(JOB) as $(PROJECTS)/demo"
 
-clean-jobs: ## Delete all jobs except the cached demo
-	find jobs -mindepth 1 -maxdepth 1 -type d ! -name demo -exec rm -rf {} +
+clean-jobs: ## Delete all projects except the cached demo
+	find $(PROJECTS) -mindepth 1 -maxdepth 1 -type d ! -name demo -exec rm -rf {} +

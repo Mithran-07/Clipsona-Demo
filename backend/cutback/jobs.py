@@ -1,4 +1,8 @@
-"""File-based job store: jobs/<id>/{refs,clips,music,proxies,work,out} + status.json."""
+"""File-based project store: one folder per upload.
+
+assets/projects/<id>/{refs,clips,music,proxies,work,out} + status.json, where <id> is
+<date>_<time>_<first reference name>_<4 hex>, e.g. 2026-11-28_171204_my_reel_3f9a.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +13,7 @@ import tempfile
 import threading
 import time
 import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +25,7 @@ OUT_FILES = {
     "style_profile": "style_profile.json",
     "clip_analysis": "clip_analysis.json",
     "edit_plan": "edit_plan.json",
+    "voiceover": "voiceover.json",
 }
 SUBDIRS = ("refs", "clips", "music", "proxies", "work", "out")
 _lock = threading.Lock()
@@ -32,8 +38,15 @@ def job_dir(job_id: str) -> Path:
     return get_settings().jobs_path / job_id
 
 
-def new_job() -> str:
-    job_id = uuid.uuid4().hex[:10]
+def new_project_id(name_hint: str = "") -> str:
+    """Readable, unique, sortable folder name for a new project."""
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", Path(name_hint).stem).strip("_").lower()[:24]
+    parts = [datetime.now().strftime("%Y-%m-%d_%H%M%S"), slug, uuid.uuid4().hex[:4]]
+    return "_".join(p for p in parts if p)
+
+
+def new_job(name_hint: str = "") -> str:
+    job_id = new_project_id(name_hint)
     d = job_dir(job_id)
     for sub in SUBDIRS:
         (d / sub).mkdir(parents=True, exist_ok=True)
@@ -112,7 +125,13 @@ def list_media(job_id: str, sub: str) -> list[Path]:
 
 
 def final_video(job_id: str) -> Path:
+    """The rendered edit with music only (step 4)."""
     return job_dir(job_id) / "out" / "final.mp4"
+
+
+def voiced_video(job_id: str) -> Path:
+    """The same edit with the voiceover mixed in (step 5)."""
+    return job_dir(job_id) / "out" / "final_voiced.mp4"
 
 
 def safe_name(name: str, fallback: str) -> str:

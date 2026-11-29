@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { EditPlan } from "../types";
+import type { EditPlan, Voiceover } from "../types";
 
 function VideoCard({ label, src, videoRef, accent }: {
   label: string; src: string; videoRef: React.RefObject<HTMLVideoElement | null>; accent?: boolean;
@@ -13,10 +13,34 @@ function VideoCard({ label, src, videoRef, accent }: {
   );
 }
 
-export function FinalEdit({ videoUrl, refs, plan, onRestyle, busy }: {
-  videoUrl: string; refs: string[]; plan: EditPlan; onRestyle: (files: File[]) => void; busy: boolean;
+const PROVIDER = { sarvam: "Sarvam", "macos-say": "macOS say (mock)", none: "" } as const;
+
+function VoiceoverScript({ vo }: { vo: Voiceover }) {
+  return (
+    <div className="rounded-xl border border-edge p-3">
+      <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-sm font-semibold">Voiceover script</h3>
+        {vo.status === "ok" ? (
+          <span className="text-xs tabular-nums text-muted">
+            {vo.words}/{vo.word_budget} words · {vo.duration_sec.toFixed(1)}s · {PROVIDER[vo.provider]}{vo.speaker ? ` · ${vo.speaker}` : ""}
+          </span>
+        ) : (
+          <span className="text-xs text-yellow-300/80">Not spoken: {vo.note}</span>
+        )}
+      </div>
+      {vo.script ? <p className="text-sm leading-relaxed text-white/90">“{vo.script}”</p>
+        : <p className="text-sm text-muted">No script was written.</p>}
+    </div>
+  );
+}
+
+export function FinalEdit({ videoUrl, voicedUrl, musicUrl, voiceover, refs, plan, onRestyle, busy }: {
+  videoUrl: string; voicedUrl: string | null; musicUrl: string | null; voiceover: Voiceover | null;
+  refs: string[]; plan: EditPlan; onRestyle: (files: File[]) => void; busy: boolean;
 }) {
   const [refIdx, setRefIdx] = useState(0);
+  const [withVoice, setWithVoice] = useState(true);
+  const src = voicedUrl && withVoice ? voicedUrl : (musicUrl ?? videoUrl);
   const out = useRef<HTMLVideoElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
   const restyleInput = useRef<HTMLInputElement>(null);
@@ -35,7 +59,7 @@ export function FinalEdit({ videoUrl, refs, plan, onRestyle, busy }: {
   return (
     <div className="space-y-4">
       <div className="flex justify-center gap-3">
-        <VideoCard label="Cutback edit" src={videoUrl} videoRef={out} accent />
+        <VideoCard label={voicedUrl && withVoice ? "Cutback edit · with voiceover" : "Cutback edit"} src={src} videoRef={out} accent />
         {refs.length > 0 && (
           <VideoCard label={`Reference · ${refName(refs[refIdx])}`} src={refs[refIdx]} videoRef={ref} />
         )}
@@ -50,8 +74,20 @@ export function FinalEdit({ videoUrl, refs, plan, onRestyle, busy }: {
             Ref {i + 1}
           </button>
         ))}
-        <a href={videoUrl} download className="ml-auto text-xs text-muted underline-offset-4 hover:text-white hover:underline">Download</a>
+        {voicedUrl && (
+          <div className="flex overflow-hidden rounded-lg border border-edge text-xs" role="group" aria-label="Audio track">
+            {[{ on: true, label: "Voice on" }, { on: false, label: "Music only" }].map((o) => (
+              <button key={o.label} onClick={() => setWithVoice(o.on)} aria-pressed={withVoice === o.on}
+                className={`px-3 py-2 ${withVoice === o.on ? "bg-accent/15 text-white" : "text-muted hover:text-white"}`}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <a href={src} download className="ml-auto text-xs text-muted underline-offset-4 hover:text-white hover:underline">Download</a>
       </div>
+
+      {voiceover && <VoiceoverScript vo={voiceover} />}
 
       <div>
         <div className="mb-2 flex items-baseline justify-between">

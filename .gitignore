@@ -12,6 +12,7 @@ __pycache__/
 
 # Runtime output (cached demo job is kept locally, not committed)
 jobs/
+assets/projects/
 
 # Generated media
 samples/media/

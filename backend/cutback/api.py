@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import shutil
 from pathlib import Path
+from typing import Literal
 
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
@@ -48,8 +49,8 @@ def _check_count(files: list[UploadFile], lo: int, hi: int, what: str) -> None:
         raise HTTPException(400, f"Upload {lo}-{hi} {what} (got {len(files)})")
 
 
-def _new_job_or_cleanup(fn):
-    job_id = jobs.new_job()
+def _new_job_or_cleanup(fn, name_hint: str = ""):
+    job_id = jobs.new_job(name_hint)
     try:
         fn(job_id)
     except Exception:
@@ -73,7 +74,7 @@ def create_job(background: BackgroundTasks,
         if music is not None and music.filename:
             _save_uploads(job_id, [music], "music", AUDIO_EXTS, "music")
 
-    job_id = _new_job_or_cleanup(save)
+    job_id = _new_job_or_cleanup(save, refs[0].filename or "")
     background.add_task(run_job, job_id)
     return JobCreated(job_id=job_id)
 
@@ -97,7 +98,7 @@ def restyle_job(job_id: str, background: BackgroundTasks,
         _save_uploads(new_id, refs, "refs", VIDEO_EXTS, "ref")
         jobs.write_status(new_id, source_job=job_id)
 
-    new_id = _new_job_or_cleanup(save)
+    new_id = _new_job_or_cleanup(save, f"restyle_{refs[0].filename or ''}")
     background.add_task(run_job, new_id, True)
     return JobCreated(job_id=new_id)
 
@@ -113,6 +114,7 @@ def get_job(job_id: str):
     _require(job_id)
     st = jobs.read_status(job_id)
     done = jobs.final_video(job_id).exists() and st.get("status") == "done"
+    voiced = done and jobs.voiced_video(job_id).exists()
     return JobView(
         job_id=job_id,
         status=st.get("status", "queued"),
@@ -125,17 +127,27 @@ def get_job(job_id: str):
         style_profile=jobs.read_out(job_id, "style_profile"),
         clip_analysis=jobs.read_out(job_id, "clip_analysis"),
         edit_plan=jobs.read_out(job_id, "edit_plan"),
+        voiceover=jobs.read_out(job_id, "voiceover"),
         video_url=f"/api/jobs/{job_id}/video" if done else None,
+        voiced_video_url=f"/api/jobs/{job_id}/video?track=voice" if voiced else None,
+        music_video_url=f"/api/jobs/{job_id}/video?track=music" if done else None,
     )
 
 
 @app.get("/api/jobs/{job_id}/video")
-def get_video(job_id: str):
+def get_video(job_id: str, track: Literal["auto", "voice", "music"] = "auto"):
+    """The finished reel. auto = with voiceover when there is one; music = without it."""
     _require(job_id)
-    path = jobs.final_video(job_id)
+    voiced, plain = jobs.voiced_video(job_id), jobs.final_video(job_id)
+    if track == "voice":
+        path, suffix = voiced, "_voiceover"
+    elif track == "music":
+        path, suffix = plain, ""
+    else:
+        path, suffix = (voiced, "_voiceover") if voiced.exists() else (plain, "")
     if not path.exists():
         raise HTTPException(404, "Video not rendered yet")
-    return FileResponse(path, media_type="video/mp4", filename=f"cutback_{job_id}.mp4",
+    return FileResponse(path, media_type="video/mp4", filename=f"cutback_{job_id}{suffix}.mp4",
                         content_disposition_type="inline")
 
 
@@ -165,6 +177,8 @@ def health():
         "ok": ffmpeg_available(),
         "ffmpeg": ffmpeg_available(),
         "gemini_key": bool(s.gemini_api_key),
+        "sarvam_key": bool(s.sarvam_api_key),
+        "voice": s.sarvam_speaker,
         "mock": s.cutback_mock,
         "model": s.gemini_model,
         "planner_model": s.planner_model,

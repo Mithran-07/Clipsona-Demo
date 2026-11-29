@@ -27,9 +27,18 @@ class Settings(BaseSettings):
     gemini_max_retries: int = 1
     gemini_timeout_sec: float = 120
 
+    # Voiceover (step 5): Gemini writes the script, Sarvam speaks it
+    sarvam_api_key: str = ""
+    sarvam_model: str = "bulbul:v4-flash"
+    sarvam_speaker: str = "simran_en_customer"
+    sarvam_timeout_sec: float = 60
+    voiceover_language: str = "en-IN"
+    voiceover_wps: float = 2.4
+    mock_tts_voice: str = "Aman"
+
     # Runtime
     cutback_mock: bool = False
-    jobs_dir: Path = Path("./jobs")
+    jobs_dir: Path = Path("./assets/projects")  # one folder per upload
     music_dir: Path = Path("./assets/music")
     demo_job_id: str = "demo"
     api_host: str = "127.0.0.1"

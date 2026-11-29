@@ -1,6 +1,6 @@
 // Mirrors backend/cutback/schemas.py (the JSON contracts).
 
-export type JobStatus = "queued" | "learning" | "analyzing" | "planning" | "rendering" | "done" | "error";
+export type JobStatus = "queued" | "learning" | "analyzing" | "planning" | "rendering" | "voicing" | "done" | "error";
 
 export interface CaptionStyle { style: string; position: "top" | "center" | "bottom"; per_10s: number }
 
@@ -35,10 +35,17 @@ export interface EditPlan {
   planner: "gemini" | "heuristic" | "mock";
 }
 
+export interface Voiceover {
+  status: "ok" | "skipped"; script: string; tone: string; words: number; word_budget: number;
+  language: string; provider: "sarvam" | "macos-say" | "none"; model: string; speaker: string;
+  pace: number; duration_sec: number; start_sec: number; note: string;
+}
+
 export interface JobView {
   job_id: string; status: JobStatus; error: string | null; warnings: string[];
   source_job: string | null; timings: Record<string, number>;
   refs: string[]; clips: string[];
   style_profile: StyleProfile | null; clip_analysis: ClipInfo[] | null; edit_plan: EditPlan | null;
-  video_url: string | null;
+  voiceover: Voiceover | null;
+  video_url: string | null; voiced_video_url: string | null; music_video_url: string | null;
 }

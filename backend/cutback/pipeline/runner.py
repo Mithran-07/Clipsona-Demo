@@ -15,6 +15,7 @@ from .analyze_clips import analyze_clips, load_clip_analysis
 from .learn_style import learn_style
 from .plan_edit import plan_edit, resolve_music_path
 from .render import render
+from .voiceover import add_voiceover
 
 log = logging.getLogger("cutback.runner")
 T = TypeVar("T")
@@ -53,6 +54,14 @@ def run_job(job_id: str, reuse_clip_analysis: bool = False) -> None:
         d = jobs.job_dir(job_id)
         _timed(job_id, "render", render, plan, d / "clips", resolve_music_path(job_id, plan.music, s),
                d / "work", jobs.final_video(job_id), s)
+
+        # Step 5 never fails the job: without it the music-only reel is still delivered.
+        jobs.write_status(job_id, status="voicing")
+        try:
+            _timed(job_id, "voice", add_voiceover, job_id, style, clips, plan, s)
+        except Exception as e:
+            log.exception("Voiceover failed for job %s", job_id)
+            jobs.add_warning(job_id, f"Voiceover skipped: {type(e).__name__}: {str(e)[:160]}")
 
         jobs.write_status(job_id, status="done", finished=time.time())
         jobs.add_timing(job_id, "total", time.time() - t0)

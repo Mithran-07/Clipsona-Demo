@@ -4,6 +4,7 @@
   PYTHONPATH=backend .venv/bin/python scripts/run_step.py analyze <job_id>
   PYTHONPATH=backend .venv/bin/python scripts/run_step.py plan    <job_id>
   PYTHONPATH=backend .venv/bin/python scripts/run_step.py render  <job_id>
+  PYTHONPATH=backend .venv/bin/python scripts/run_step.py voice   <job_id>   (add/redo the voiceover)
   PYTHONPATH=backend .venv/bin/python scripts/run_step.py all     <job_id>
 """
 
@@ -19,6 +20,7 @@ from cutback.pipeline.learn_style import learn_style
 from cutback.pipeline.plan_edit import plan_edit, resolve_music_path
 from cutback.pipeline.render import render
 from cutback.pipeline.runner import run_job
+from cutback.pipeline.voiceover import add_voiceover
 from cutback.schemas import EditPlan, StyleProfile
 
 
@@ -37,6 +39,10 @@ def main(step: str, job_id: str) -> None:
     elif step == "render":
         plan = EditPlan.model_validate(jobs.read_out(job_id, "edit_plan"))
         print(render(plan, d / "clips", resolve_music_path(job_id, plan.music, s), d / "work", jobs.final_video(job_id), s))
+    elif step == "voice":
+        style = StyleProfile.model_validate(jobs.read_out(job_id, "style_profile"))
+        plan = EditPlan.model_validate(jobs.read_out(job_id, "edit_plan"))
+        print(add_voiceover(job_id, style, load_clip_analysis(job_id), plan, s).model_dump_json(indent=2))
     elif step == "all":
         run_job(job_id)
         print(jobs.read_status(job_id))

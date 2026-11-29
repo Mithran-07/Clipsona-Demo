@@ -6,6 +6,7 @@ const STEPS = [
   { key: "analyze", label: "Understand clips", active: ["queued", "learning", "analyzing"] },
   { key: "plan", label: "Plan the edit", active: ["planning"] },
   { key: "render", label: "Render", active: ["rendering"] },
+  { key: "voice", label: "Voiceover", active: ["voicing"] },
 ] as const;
 
 export function StepTracker({ job }: { job: JobView }) {

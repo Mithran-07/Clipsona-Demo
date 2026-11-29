@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-JobStatus = Literal["queued", "learning", "analyzing", "planning", "rendering", "done", "error"]
+JobStatus = Literal["queued", "learning", "analyzing", "planning", "rendering", "voicing", "done", "error"]
 
 
 # ---------- Step 1: style profile ----------
@@ -124,6 +124,29 @@ class EditPlanDraft(BaseModel):
     captions: list[DraftCaption]
 
 
+# ---------- Step 5: voiceover ----------
+class VoiceoverDraft(BaseModel):
+    """What Gemini returns for the voiceover script."""
+    script: str = Field(description="The full spoken voiceover, plain English, no hashtags, emojis or stage directions")
+    tone: str = Field(description="2-4 words describing the delivery, e.g. 'upbeat, conversational'")
+
+
+class Voiceover(BaseModel):
+    status: Literal["ok", "skipped"]
+    script: str = ""
+    tone: str = ""
+    words: int = 0
+    word_budget: int = 0
+    language: str = "en-IN"
+    provider: Literal["sarvam", "macos-say", "none"] = "none"
+    model: str = ""
+    speaker: str = ""
+    pace: float = 1.0
+    duration_sec: float = 0
+    start_sec: float = 0
+    note: str = ""
+
+
 # ---------- API ----------
 class JobCreated(BaseModel):
     job_id: str
@@ -141,4 +164,7 @@ class JobView(BaseModel):
     style_profile: StyleProfile | None = None
     clip_analysis: list[ClipInfo] | None = None
     edit_plan: EditPlan | None = None
+    voiceover: Voiceover | None = None
     video_url: str | None = None
+    voiced_video_url: str | None = None
+    music_video_url: str | None = None
