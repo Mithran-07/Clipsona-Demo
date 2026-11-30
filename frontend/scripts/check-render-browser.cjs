@@ -11,12 +11,13 @@ const {chromium} = require("playwright");
 const {measurePreview} = require("./render-preview-audio.cjs");
 const {verifyExport} = require("./render-download-oracle.cjs");
 
+const assistantMode = process.argv.includes("--assistant");
 const firstCutMode = process.argv.includes("--first-cut");
 const analysisMode = process.argv.includes("--analysis");
 const commandMode = process.argv.includes("--commands");
 const origin = "http://127.0.0.1:5173";
 const privateDir = fs.mkdtempSync(join(tmpdir(),"clipsona-export-"));
-const evidence = fs.mkdtempSync(join(process.env.CP2B_EVIDENCE || tmpdir(),firstCutMode ? "cp3b-browser-" : analysisMode ? "cp3a-browser-" : commandMode ? "cp2a-browser-" : "cp2b-browser-"));
+const evidence = fs.mkdtempSync(join(process.env.CP2B_EVIDENCE || tmpdir(),assistantMode ? "cp3c-browser-" : firstCutMode ? "cp3b-browser-" : analysisMode ? "cp3a-browser-" : commandMode ? "cp2a-browser-" : "cp2b-browser-"));
 const env = {...process.env, PYTHONPATH:[resolve("backend"),resolve("scripts")].join(":"),
   CUTBACK_V2_DB:join(privateDir,"registry.sqlite"), XDG_CONFIG_HOME:join(privateDir,"config"),
   XDG_CACHE_HOME:join(privateDir,"cache")};
@@ -116,8 +117,8 @@ async function qualify(page) {
     const r=await posted;assert.equal(r.status(),201,await r.text());
     return (await r.json()).asset;
   }
-  if(firstCutMode) {
-    result.firstCut=await require("./first-cut-browser.cjs").qualify({page,button,field,upload,read,save,snap,evidence,py,python,root});
+  if(firstCutMode || assistantMode) {
+    result[assistantMode?"assistant":"firstCut"]=await require("./first-cut-browser.cjs").qualify({page,button,field,upload,read,save,snap,evidence,py,python,root,assistant:assistantMode});
     return;
   }
   const a=await upload("a.mp4","video"), b=await upload("b.mp4","video"), music=await upload("music.wav","music");

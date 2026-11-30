@@ -16,10 +16,12 @@ type AssetPage = { items: MediaRef[]; next_cursor: string | null };
 
 export class ApiError extends Error {
   readonly status: number;
+  readonly detail?: string;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, detail?: string) {
     super(message);
     this.status = status;
+    this.detail = detail;
   }
 }
 
@@ -27,7 +29,7 @@ async function raw(url: string, init: RequestInit = {}) {
   const response = await fetch(url, { ...init, credentials: "same-origin", cache: "no-store" });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
-    throw new ApiError(response.status, body.error?.code ?? String(response.status));
+    throw new ApiError(response.status, body.error?.code ?? String(response.status), body.error?.fields?.detail);
   }
   return response;
 }
@@ -173,3 +175,33 @@ export async function firstCut(w:string,p:string,csrf:string,base:Revision,id:st
 export const approveFirstCut=(w:string,p:string,csrf:string,id:string,base:number,key:string)=>
   revision(projectURL(w,p)+"/first-cuts/"+id+"/approve",{method:"POST",
     headers:{"Content-Type":"application/json","X-CSRF-Token":csrf,"Idempotency-Key":key,"If-Match":'"rev-'+base+'"'},body:"{}"});
+
+export type AssistantTarget = {kind:"clip"|"caption"|"music"; id:string};
+type Change<T> = {before:T; after:T};
+export type AssistantDelta = Change<Record<string, string|number|boolean>|null>;
+export type AssistantProposal = {
+  contract_version:1; proposal_id:string; workspace_id:string; project_id:string; base_revision:number;
+  instruction:string; origin:"deterministic"|"mocked"; expires_at:string;
+  intent:{target:AssistantTarget; operation:{type:"mute"; mute:boolean}|{type:"volume"; gain_milli:number}|
+    {type:"trim"; edge:"beginning"|"end"; frames:number}|{type:"caption_text"; text:string}};
+  commands:import("./editor/transaction").EditCommand[]; warnings:string[]; unsupported:string[];
+  diff:{duration:Change<number>; positions:Record<string,AssistantDelta>; source_ranges:Record<string,AssistantDelta>;
+    clip_audio:Record<string,AssistantDelta>; captions:Record<string,AssistantDelta>; music:AssistantDelta|null};
+};
+
+const assistantURL = (w:string,p:string) => projectURL(w,p)+"/assistant/proposals";
+const reviewHeaders = (csrf:string,key:string,base:number) => ({
+  "Content-Type":"application/json","X-CSRF-Token":csrf,"Idempotency-Key":key,"If-Match":'"rev-'+base+'"'
+});
+export function proposeInstruction(w:string,p:string,csrf:string,base:number,instruction:string,target:AssistantTarget|null) {
+  return request<AssistantProposal>(assistantURL(w,p),{method:"POST",headers:reviewHeaders(csrf,crypto.randomUUID(),base),
+    body:JSON.stringify({base_revision:base,instruction,target})});
+}
+export function approveInstruction(proposal:AssistantProposal,csrf:string,key:string) {
+  return revision(assistantURL(proposal.workspace_id,proposal.project_id)+"/"+proposal.proposal_id+"/approve",
+    {method:"POST",headers:reviewHeaders(csrf,key,proposal.base_revision),body:"{}"});
+}
+export function discardInstruction(proposal:AssistantProposal,csrf:string) {
+  return request<{discarded:boolean}>(assistantURL(proposal.workspace_id,proposal.project_id)+"/"+proposal.proposal_id,
+    {method:"DELETE",headers:{"X-CSRF-Token":csrf,"Idempotency-Key":crypto.randomUUID()}});
+}

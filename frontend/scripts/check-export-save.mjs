@@ -121,3 +121,27 @@ test("a changed edit is surfaced if the requested content was never saved", asyn
   assert.equal(requests.length, 1);
   assert.equal(session.doc.sequence[0].src_in, 3);
 });
+
+test("assistant review waits for a pending manual save and identifies the changed local edit", async t => {
+  const {session, head} = sessionWithTransport(t, ({accept})=>accept());
+  const previousGeneration=session.editGeneration;
+  trim(session,2);
+  const revision=await session.savedRevision("reviewing an instruction");
+  assert.equal(revision,head().revision);
+  assert.ok(session.editGeneration>previousGeneration);
+  assert.equal(session.pending,false);
+});
+
+test("a published assistant revision cannot replace pending local edits or rewind a newer saved version", async t => {
+  const {session,head}=sessionWithTransport(t, ({accept})=>accept());
+  const original=session.base;
+  trim(session,2);
+  const edited=structuredClone(session.doc);
+  const newer={doc:{...head(),revision:original.doc.revision+1},etag:'"rev-'+(original.doc.revision+1)+'"'};
+  session.openPublished(newer);
+  assert.deepEqual(session.doc,edited);
+  assert.equal(session.conflict,newer);
+  session.resolve(false);
+  session.openPublished(original);
+  assert.equal(session.base,newer);
+});

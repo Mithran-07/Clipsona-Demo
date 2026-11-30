@@ -17,6 +17,7 @@ from . import projects
 from .access import actor_for, error_response, setup_access
 from .analysis.http import connect as connect_analysis
 from .analysis.jobs import AnalysisJobs
+from .assistant.http import connect as connect_assistant
 from .edit_transactions import connect_commands
 from .media_http import connect_media
 from .planning.http import connect as connect_planning
@@ -101,6 +102,7 @@ def create_app(path: Path | None = None):
     connect_renders(app, jobs)
     connect_analysis(app, analyses, scoped)
     connect_planning(app, path, scoped, reply)
+    connect_assistant(app, path, scoped, reply)
 
     @app.exception_handler(Problem)
     async def problem(request, exc):

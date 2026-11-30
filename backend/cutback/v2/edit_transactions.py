@@ -88,6 +88,16 @@ def publish_first_cut(db, scope, packet, key, lineage=None):
     return result.model_dump()
 
 
+def execute_commands(db, base, packet, actor, *, commit, scope_check=None):
+    draft = evaluate(base, packet, catalog(db, base, packet), allow_trim_caption_ripple=scope_check is not None)
+    if scope_check is not None:
+        scope_check(base, draft)
+    if commit:
+        return projects.save(db, base.workspace_id, base.project_id, actor, base.revision, draft)
+    proposed = projects.prepare(db, base, draft)
+    return {"timeline": proposed.model_dump(), "diff": diff(base, proposed)}
+
+
 async def read_packet(request):
     if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
         raise Problem(415, "COMMAND_JSON_REQUIRED")
@@ -138,16 +148,10 @@ def connect_commands(app, path, scoped, replay_or_apply, reply):
                 if packet.proposal_ref is not None and not hmac.compare_digest(packet.proposal_ref, ref):
                     raise Problem(422, "PROPOSAL_MISMATCH")
                 base = projects.version(db, w, p, head)
-                draft = evaluate(base, packet, catalog(db, base, packet))
+                result = execute_commands(db, base, packet, actor, commit=commit)
                 if commit:
-                    result = projects.save(db, w, p, actor, head, draft)
                     return [result.model_dump(), 200, result.revision]
-                proposed = projects.prepare(db, base, draft)
-                return [
-                    {"timeline": proposed.model_dump(), "diff": diff(base, proposed), "proposal_ref": ref},
-                    200,
-                    head,
-                ]
+                return [dict(**result, proposal_ref=ref), 200, head]
 
             if commit:
                 return replay_or_apply(db, actor, w, request, packet.model_dump(), evaluate_base)

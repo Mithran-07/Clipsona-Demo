@@ -4,10 +4,10 @@ const {join}=require("node:path");
 const {createHash}=require("node:crypto");
 const {execFileSync}=require("node:child_process");
 
-async function qualify({page,button,field,upload,read,save,snap,evidence,py,python,root}) {
+async function qualify({page,button,field,upload,read,save,snap,evidence,py,python,root,assistant=false}) {
   const write=(name,data)=>{const path=join(evidence,name+".json");fs.writeFileSync(path,JSON.stringify(data,null,2));return path};
   const evaluate=(mode,a,b)=>JSON.parse(execFileSync(python,["scripts/first_cut_evaluation.py",mode,a,b],{encoding:"utf8"}));
-  py("from cp3b_fixtures import generate;from pathlib import Path;import sys;generate(Path(sys.argv[1])/'inputs')");
+  py("from cp3b_fixtures import generate;from pathlib import Path;import sys;generate(Path(sys.argv[1])/'inputs', frame_markers="+(assistant?"True":"False")+")");
   const assets={};
   for(const name of ["rapid.mp4","slow.mp4","tone.mp4","quiet.mp4","pulse.wav"])assets[name]=await upload(name,name.endsWith(".wav")?"music":"video");
   await button("Analysis").click();
@@ -64,6 +64,11 @@ async function qualify({page,button,field,upload,read,save,snap,evidence,py,pyth
     await button("Exports").click();return {revision:doc.revision,id:job.id,sha256:digest,measured};
   }
   const first=await render(generated);
+  if(assistant) {
+    const edits=await require("./assistant-browser.cjs").qualify({page,root,button,field,read,save,snap,render,
+      generated,first,assets,write,evidence,python});
+    return {rapid,slow,first,...edits};
+  }
   const selected=generated.sequence.find(s=>s.asset_id===assets["tone.mp4"].id && s.end-s.start>=8);
   await page.locator('[data-segment="'+selected.id+'"]').click();
   await field("Clip in").fill(String(selected.src_in+2));await button("Apply trim").click();

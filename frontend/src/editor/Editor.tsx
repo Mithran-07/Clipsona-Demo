@@ -5,6 +5,7 @@ import { EditingSession, explain } from "./session";
 import { duration } from "./commands";
 import { Program, Source } from "./Monitors";
 import { Captions, Clip, Music } from "./Inspector";
+import { Assistant } from "./Assistant";
 import { Analysis } from "./Analysis";
 import { Library } from "./Library";
 import { Exports } from "./Exports";
@@ -93,7 +94,11 @@ export function Editor({session,project,initialAssets,leave,logout,repair}:{
         replace={()=>{if(asset)session.edit({type:"replace",id:s.id,asset,first})}}/> : <p>Select a timeline clip to inspect it.</p>)}
       {tab==="Caption" && <Captions key={cue+JSON.stringify(doc.captions.find(c=>c.id===cue) ?? null)} doc={doc} id={cue} select={selectCue} frame={frame} session={session}/>}
       {tab==="Music" && <Music doc={doc} assets={assets} session={session}/>}
-      {tab==="Analysis" && <Analysis session={session} onOpen={inspect} key={p} w={w} p={p} token={session.token} assets={assets}/>}</aside>
+      {tab==="Analysis" && <Analysis session={session} onOpen={inspect} key={p} w={w} p={p} token={session.token} assets={assets}/>}
+      <Assistant session={session} target={tab==="Clip"&&s?{kind:"clip",id:s.id}:tab==="Music"&&doc.music?
+        {kind:"music",id:doc.music.asset_id}:tab==="Caption"&&doc.captions.some(c=>c.id===cue)?{kind:"caption",id:cue}:null}
+        label={tab==="Clip"&&s?"Clip "+(doc.sequence.indexOf(s)+1)+" · "+selectedAsset?.label:tab==="Music"&&doc.music?"Background music":
+          tab==="Caption"&&cue?doc.captions.find(c=>c.id===cue)?.text??"None":"None"}/></aside>
     </div><Timeline session={session} doc={doc} frame={frame} seek={seek} selected={selected} select={inspect} caption={selectCue} music={()=>setTab("Music")}/>
     </main>;
 }

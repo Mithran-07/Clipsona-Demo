@@ -35,6 +35,7 @@ export class EditingSession {
   private listeners = new Set<() => void>();
   private active = true;
   private change = 0;
+  editGeneration = 0;
   token: string;
   constructor(base: Revision, token: string) { this.base = base; this.doc = base.doc; this.token = token; }
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => {this.listeners.delete(listener)}; };
@@ -57,6 +58,7 @@ export class EditingSession {
     try {
       const result = apply(this.doc, cmd);
       if (JSON.stringify(result.doc) !== JSON.stringify(this.doc)) {
+        this.editGeneration++;
         this.history.push(this.doc);
         this.doc = result.doc;
       }
@@ -68,25 +70,26 @@ export class EditingSession {
   step(redo: boolean) {
     if (this.frozen?.restore) return;
     const next = this.history.step(this.doc, redo);
-    if (next) { this.doc = reconcile(this.base.doc, next); this.notice = ""; this.changed(); }
+    if (next) { this.editGeneration++; this.doc = reconcile(this.base.doc, next); this.notice = ""; this.changed(); }
   }
   // Retry the same save packet, or await the autosave already in flight. Bind export
   // to the content the user requested, even if an older autosave acknowledges first.
-  async revisionForExport() {
+  revisionForExport() { return this.savedRevision("exporting"); }
+  async savedRevision(action: "exporting" | "reviewing an instruction") {
     const intended = this.doc;
-    if (!intended.sequence.length) throw new Error("Add a clip before exporting.");
+    if (action === "exporting" && !intended.sequence.length) throw new Error("Add a clip before exporting.");
     for (let attempt = 0; attempt <= 2; attempt++) {
       if (!this.active) throw new Error("This project is closed.");
-      if (this.conflict) throw new Error("Resolve the revision conflict before exporting.");
+      if (this.conflict) throw new Error("Resolve the revision conflict before " + action + ".");
       if (!this.busy && !this.frozen &&
           canonical(reconcile(this.base.doc, intended)) === canonical(this.base.doc)) return this.base.doc.revision;
       if (!this.busy && !this.frozen &&
           canonical(reconcile(this.base.doc, intended)) !== canonical(this.doc)) {
-        throw new Error("The timeline changed before its save completed. Export your current edit again.");
+        throw new Error("The timeline changed before its save completed. Retry with the current edit.");
       }
       if (attempt === 2) break;
       await this.save();
-      if (this.paused && !this.conflict) throw new Error(this.notice || "Resolve the save error before exporting.");
+      if (this.paused && !this.conflict) throw new Error(this.notice || "Resolve the save error before " + action + ".");
     }
     throw new Error("The intended revision has not been acknowledged. Save your edit and retry.");
   }
@@ -132,7 +135,7 @@ export class EditingSession {
     }
   }
   openPublished(head: Revision) {
-    if (!this.active) return;
+    if (!this.active || head.doc.revision < this.base.doc.revision) return;
     if (this.pending || this.conflict) this.onConflict(head);
     else {
       this.base=head; this.doc=head.doc; this.history=new EditHistory();

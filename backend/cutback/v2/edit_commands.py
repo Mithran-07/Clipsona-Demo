@@ -133,7 +133,9 @@ def apply(doc, cmd, assets):
             raise Problem(422, "UNSUPPORTED_COMMAND")
 
 
-def evaluate(base: TimelineV1, packet: c.EditTransaction, assets: dict[str, MediaRef]) -> TimelineV1:
+def evaluate(
+    base: TimelineV1, packet: c.EditTransaction, assets: dict[str, MediaRef], *, allow_trim_caption_ripple=False
+) -> TimelineV1:
     require(packet.base_revision == base.revision, "BASE_REVISION_MISMATCH")
     for a in base.assets:
         if a != assets.get(a.id):
@@ -152,7 +154,10 @@ def evaluate(base: TimelineV1, packet: c.EditTransaction, assets: dict[str, Medi
             if cursor < end_before:
                 for cue in doc.captions:
                     if cue.end > cursor:
-                        require(packet.selection is None, "CAPTION_OUTSIDE_SELECTION")
+                        require(
+                            packet.selection is None or (allow_trim_caption_ripple and isinstance(cmd, c.TrimClip)),
+                            "CAPTION_OUTSIDE_SELECTION",
+                        )
                         cue.end = cursor
                 doc.captions = [cue for cue in doc.captions if cue.start < cue.end]
             # The frozen schema permits whitespace-only text. Studio validates every surviving cue with JS trim.

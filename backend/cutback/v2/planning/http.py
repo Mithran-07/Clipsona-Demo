@@ -1,6 +1,5 @@
 """Short-lived, actor-scoped reviews. SQLite owns durable approval receipts."""
 
-import asyncio
 import hashlib
 import secrets
 import threading
@@ -10,13 +9,13 @@ from uuid import UUID
 from fastapi import Request
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
-from starlette.requests import ClientDisconnect
 
 from .. import edit_transactions, projects, store
 from ..analysis.contracts import AnalysisBundle
 from ..analysis.pipeline import fingerprint, inventory
 from ..assets.service import Scope
 from ..projects import Problem
+from ..request_body import read_json
 from .contracts import Generate
 from .planner import plan, transaction
 
@@ -181,24 +180,10 @@ def connect(app, path, scoped, reply):
         finally:
             lock.release()
 
-    async def read(request, limit):
-        if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
-            raise Problem(415, "JSON_REQUIRED")
-        data = bytearray()
-        try:
-            async with asyncio.timeout(5):
-                async for chunk in request.stream():
-                    if len(data) + len(chunk) > limit:
-                        raise Problem(413, "PLANNING_REQUEST_LIMIT")
-                    data.extend(chunk)
-        except (TimeoutError, ClientDisconnect):
-            raise Problem(408, "INCOMPLETE_REQUEST") from None
-        return data
-
     @app.post(BASE)
     async def create(w: str, p: str, request: Request):
         await run_in_threadpool(check_access, w, p, request)
-        raw = await read(request, 8192)
+        raw = await read_json(request, 8192, "PLANNING_REQUEST_LIMIT")
         try:
             body = Generate.model_validate_json(raw)
         except ValidationError as exc:
@@ -216,7 +201,7 @@ def connect(app, path, scoped, reply):
         await run_in_threadpool(check_access, w, p, request)
 
         try:
-            Restore.model_validate_json(await read(request, 256))
+            Restore.model_validate_json(await read_json(request, 256, "PLANNING_REQUEST_LIMIT"))
         except ValidationError:
             raise Problem(422, "APPROVAL_BODY_MUST_BE_EMPTY") from None
         return await run_in_threadpool(process, w, p, request, "approve", pid)
