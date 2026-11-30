@@ -41,12 +41,17 @@ google-genai==3.6.1
     # via -r requirements.txt
 h11==0.16.0
     # via
+    #   httpcore
     #   httpcore2
     #   uvicorn
+httpcore==1.0.9
+    # via httpx
 httpcore2==2.16.2
     # via httpx2
 httptools==0.9.0
     # via uvicorn
+httpx==0.29.0
+    # via -r requirements.txt
 httpx2==2.16.2
     # via google-genai
 idna==3.20

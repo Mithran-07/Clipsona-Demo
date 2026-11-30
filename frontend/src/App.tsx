@@ -66,7 +66,7 @@ export default function App() {
   const stateOf = (ready: boolean, active: boolean): PanelState => (ready ? "done" : active && running ? "active" : "pending");
   const learned = stateOf(!!job?.style_profile, true);
   const edited = stateOf(!!job?.edit_plan, job?.status === "planning");
-  const final = stateOf(!!job?.video_url, job?.status === "rendering");
+  const final = stateOf(!!job?.video_url, job?.status === "rendering" || job?.status === "voicing");
   const clipNames = job?.clips ?? clips.map((c) => c.name);
 
   return (
@@ -118,9 +118,11 @@ export default function App() {
               {job.edit_plan && <HowItEdited plan={job.edit_plan} clips={clipNames} clipInfo={job.clip_analysis} />}
             </Panel>
             <Panel step={3} title="Final edit" subtitle="Output next to the reference"
-              state={final} activeLabel="Rendering the reel…" className="lg:col-span-2 2xl:col-span-1">
+              state={final} activeLabel={job.status === "voicing" ? "Recording the voiceover…" : "Rendering the reel…"}
+              className="lg:col-span-2 2xl:col-span-1">
               {job.video_url && job.edit_plan && (
-                <FinalEdit videoUrl={job.video_url} refs={job.refs} plan={job.edit_plan} busy={busy}
+                <FinalEdit videoUrl={job.video_url} voicedUrl={job.voiced_video_url} musicUrl={job.music_video_url}
+                  voiceover={job.voiceover} refs={job.refs} plan={job.edit_plan} busy={busy}
                   onRestyle={(files) => { const src = job; start(() => restyleJob(src.job_id, files), true); setPrevious(src); }} />
               )}
             </Panel>

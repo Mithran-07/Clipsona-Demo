@@ -14,7 +14,8 @@ pydantic-settings>=2.6        # typed settings from .env.local
 python-dotenv>=1.0
 
 # --- AI model ---
-google-genai>=1.0             # Gemini Flash: style, clip understanding, edit planning
+google-genai>=1.0             # Gemini Flash: style, clip understanding, edit planning, voiceover script
+httpx>=0.27                   # Sarvam text-to-speech REST calls (voiceover)
 
 # --- Video / audio analysis ---
 scenedetect>=0.6.5            # cut detection in reference reels
