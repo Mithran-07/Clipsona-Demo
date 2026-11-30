@@ -70,8 +70,16 @@ def run(args: list[str], directory: Path, timeout: float, max_output: int = 8 * 
             raise Problem(422, "MEDIA_TIMEOUT") from e
         finally:
             if child.poll() is None:
-                os.killpg(child.pid, signal.SIGKILL)
-                child.wait()
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError) as signal_error:
+                    # macOS can report EPERM while the group leader exits but is not yet waitable.
+                    try:
+                        child.wait(timeout=0.1)
+                    except subprocess.TimeoutExpired:
+                        raise signal_error from None
+                else:
+                    child.wait()
 
 
 def probe(directory, name, flags, limits):
