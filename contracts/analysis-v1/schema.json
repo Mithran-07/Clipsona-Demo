@@ -1,0 +1,1390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CandidateShot": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "registry_version": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Registry Version",
+          "type": "integer"
+        },
+        "duration_frames": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "has_audio": {
+          "title": "Has Audio",
+          "type": "boolean"
+        },
+        "speech_segments": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Speech Segments",
+          "type": "array"
+        },
+        "semantic": {
+          "items": {
+            "$ref": "#/$defs/Semantic"
+          },
+          "title": "Semantic",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "origin": {
+          "const": "measured",
+          "default": "measured",
+          "title": "Origin",
+          "type": "string"
+        },
+        "quality": {
+          "const": "downsampled_conform",
+          "default": "downsampled_conform",
+          "title": "Quality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "id",
+        "asset_id",
+        "registry_version",
+        "duration_frames",
+        "visual",
+        "has_audio",
+        "speech_segments",
+        "semantic",
+        "evidence_ids"
+      ],
+      "title": "CandidateShot",
+      "type": "object"
+    },
+    "CanonicalTranscript": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "frame_count": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "provider": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "origin": {
+          "enum": [
+            "mocked",
+            "model_inferred"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/SpeechSegment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "timing_uncertainty_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timing Uncertainty Ms"
+        },
+        "unavailable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_id",
+        "frame_count",
+        "provider",
+        "origin",
+        "languages",
+        "segments",
+        "unavailable"
+      ],
+      "title": "CanonicalTranscript",
+      "type": "object"
+    },
+    "EditingStyleProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "profile_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "project_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "pipeline": {
+          "default": "conform-analysis/1",
+          "title": "Pipeline",
+          "type": "string"
+        },
+        "aggregation_policy": {
+          "default": "pool-shots-weight-rate-by-duration/1",
+          "title": "Aggregation Policy",
+          "type": "string"
+        },
+        "created_at": {
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+          "title": "Created At",
+          "type": "string"
+        },
+        "reference_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Reference Ids",
+          "type": "array"
+        },
+        "reference_digests": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Reference Digests",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/ReferenceObservation"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "pacing": {
+          "$ref": "#/$defs/Pacing"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "median_spread_frames": {
+          "title": "Median Spread Frames",
+          "type": "number"
+        },
+        "disagreements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disagreements",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "quality": {
+          "title": "Quality",
+          "type": "string"
+        },
+        "unknown": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown",
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile_id",
+        "workspace_id",
+        "project_id",
+        "created_at",
+        "reference_ids",
+        "reference_digests",
+        "references",
+        "pacing",
+        "visual",
+        "median_spread_frames",
+        "disagreements",
+        "evidence_ids",
+        "quality",
+        "unknown"
+      ],
+      "title": "EditingStyleProfile",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "analyzer": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Analyzer",
+          "type": "string"
+        },
+        "version": {
+          "default": "conform-analysis/1",
+          "title": "Version",
+          "type": "string"
+        },
+        "observation": {
+          "title": "Observation",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "measured",
+            "model_inferred",
+            "heuristic",
+            "mocked",
+            "unknown"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "configuration": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Configuration",
+          "type": "object"
+        },
+        "values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "id",
+        "asset_id",
+        "analyzer",
+        "observation",
+        "origin",
+        "configuration",
+        "values"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out"
+      ],
+      "title": "Interval",
+      "type": "object"
+    },
+    "MediaIntelligenceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "metadata": {
+          "$ref": "#/$defs/MediaRef"
+        },
+        "master_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Master Sha256",
+          "type": "string"
+        },
+        "original_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Original Sha256",
+          "type": "string"
+        },
+        "derivative_identity": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Derivative Identity",
+          "type": "string"
+        },
+        "pipeline": {
+          "default": "conform-analysis/1",
+          "title": "Pipeline",
+          "type": "string"
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            "square"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "boundaries": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/CandidateShot"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "audio_activity": {
+          "items": {
+            "$ref": "#/$defs/Interval"
+          },
+          "title": "Audio Activity",
+          "type": "array"
+        },
+        "transcript": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CanonicalTranscript"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exact_duplicate_sources": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Exact Duplicate Sources",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "unavailable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unavailable",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "duration_seconds",
+        "metadata",
+        "master_sha256",
+        "original_sha256",
+        "derivative_identity",
+        "orientation",
+        "boundaries",
+        "visual",
+        "candidates",
+        "audio_activity",
+        "transcript",
+        "exact_duplicate_sources",
+        "evidence_ids",
+        "unavailable",
+        "warnings"
+      ],
+      "title": "MediaIntelligenceRecord",
+      "type": "object"
+    },
+    "MediaRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "video",
+            "music"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "registry_version": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Registry Version",
+          "type": "integer"
+        },
+        "frame_count": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "has_audio": {
+          "title": "Has Audio",
+          "type": "boolean"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Height"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "registry_version",
+        "frame_count",
+        "has_audio",
+        "width",
+        "height"
+      ],
+      "title": "MediaRef",
+      "type": "object"
+    },
+    "MusicAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "rms": {
+          "title": "Rms",
+          "type": "number"
+        },
+        "peak_onset_strength": {
+          "title": "Peak Onset Strength",
+          "type": "number"
+        },
+        "onset_frames": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Onset Frames",
+          "type": "array"
+        },
+        "beat_seconds": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Beat Seconds",
+          "type": "array"
+        },
+        "beat_frames": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Beat Frames",
+          "type": "array"
+        },
+        "tempo_bpm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tempo Bpm"
+        },
+        "timing_origin": {
+          "enum": [
+            "detected",
+            "unknown"
+          ],
+          "title": "Timing Origin",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "master_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Master Sha256",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "duration_seconds",
+        "rms",
+        "peak_onset_strength",
+        "onset_frames",
+        "beat_seconds",
+        "beat_frames",
+        "tempo_bpm",
+        "timing_origin",
+        "warnings",
+        "asset_id",
+        "master_sha256",
+        "evidence_ids"
+      ],
+      "title": "MusicAnalysis",
+      "type": "object"
+    },
+    "Pacing": {
+      "additionalProperties": false,
+      "properties": {
+        "durations": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Durations",
+          "type": "array"
+        },
+        "shot_count": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Shot Count",
+          "type": "integer"
+        },
+        "mean_frames": {
+          "title": "Mean Frames",
+          "type": "number"
+        },
+        "median_frames": {
+          "title": "Median Frames",
+          "type": "number"
+        },
+        "std_frames": {
+          "title": "Std Frames",
+          "type": "number"
+        },
+        "cuts_per_10s": {
+          "title": "Cuts Per 10S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "durations",
+        "shot_count",
+        "mean_frames",
+        "median_frames",
+        "std_frames",
+        "cuts_per_10s"
+      ],
+      "title": "Pacing",
+      "type": "object"
+    },
+    "ReferenceObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "$ref": "#/$defs/MediaRef"
+        },
+        "master_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Master Sha256",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "boundaries": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        },
+        "pacing": {
+          "$ref": "#/$defs/Pacing"
+        },
+        "visual": {
+          "$ref": "#/$defs/Visual"
+        },
+        "rhythm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rhythm"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cuts_near_beats": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cuts Near Beats"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metadata",
+        "master_sha256",
+        "duration_seconds",
+        "boundaries",
+        "pacing",
+        "visual",
+        "rhythm",
+        "cuts_near_beats",
+        "evidence_ids"
+      ],
+      "title": "ReferenceObservation",
+      "type": "object"
+    },
+    "Rhythm": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "rms": {
+          "title": "Rms",
+          "type": "number"
+        },
+        "peak_onset_strength": {
+          "title": "Peak Onset Strength",
+          "type": "number"
+        },
+        "onset_frames": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Onset Frames",
+          "type": "array"
+        },
+        "beat_seconds": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Beat Seconds",
+          "type": "array"
+        },
+        "beat_frames": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Beat Frames",
+          "type": "array"
+        },
+        "tempo_bpm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tempo Bpm"
+        },
+        "timing_origin": {
+          "enum": [
+            "detected",
+            "unknown"
+          ],
+          "title": "Timing Origin",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "duration_seconds",
+        "rms",
+        "peak_onset_strength",
+        "onset_frames",
+        "beat_seconds",
+        "beat_frames",
+        "tempo_bpm",
+        "timing_origin",
+        "warnings"
+      ],
+      "title": "Rhythm",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "references": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "References",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music"
+        },
+        "rights_confirmed": {
+          "title": "Rights Confirmed",
+          "type": "boolean"
+        },
+        "creative_brief": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Creative Brief",
+          "type": "string"
+        },
+        "scene_threshold": {
+          "default": 40,
+          "maximum": 100,
+          "minimum": 12,
+          "title": "Scene Threshold",
+          "type": "integer"
+        },
+        "speech_provider": {
+          "default": "none",
+          "enum": [
+            "none",
+            "fixture"
+          ],
+          "title": "Speech Provider",
+          "type": "string"
+        },
+        "semantic_provider": {
+          "default": "none",
+          "enum": [
+            "none",
+            "fixture"
+          ],
+          "title": "Semantic Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "references",
+        "sources",
+        "rights_confirmed"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "Semantic": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "capability": {
+          "enum": [
+            "reference_style",
+            "description",
+            "relevance",
+            "opening_hook",
+            "narrative_role",
+            "b_roll",
+            "repeated_take"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "mocked",
+            "model_inferred"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "provider": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "evidence_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Evidence Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "asset_id",
+        "capability",
+        "text",
+        "origin",
+        "provider",
+        "evidence_id"
+      ],
+      "title": "Semantic",
+      "type": "object"
+    },
+    "SpeechSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "speaker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker"
+        },
+        "words": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TimedText"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Words"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "SpeechSegment",
+      "type": "object"
+    },
+    "TimedText": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "text",
+        "start_ms",
+        "end_ms"
+      ],
+      "title": "TimedText",
+      "type": "object"
+    },
+    "Visual": {
+      "additionalProperties": false,
+      "properties": {
+        "motion_mad": {
+          "title": "Motion Mad",
+          "type": "number"
+        },
+        "sharpness_laplacian_variance": {
+          "title": "Sharpness Laplacian Variance",
+          "type": "number"
+        },
+        "brightness_mean": {
+          "title": "Brightness Mean",
+          "type": "number"
+        },
+        "brightness_p10": {
+          "title": "Brightness P10",
+          "type": "number"
+        },
+        "brightness_p90": {
+          "title": "Brightness P90",
+          "type": "number"
+        }
+      },
+      "required": [
+        "motion_mad",
+        "sharpness_laplacian_variance",
+        "brightness_mean",
+        "brightness_p10",
+        "brightness_p90"
+      ],
+      "title": "Visual",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "bundle_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "inputs": {
+      "$ref": "#/$defs/Selection"
+    },
+    "profile": {
+      "$ref": "#/$defs/EditingStyleProfile"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/MediaIntelligenceRecord"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "music": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MusicAnalysis"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "limits": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Limits",
+      "type": "object"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "workspace_id",
+    "project_id",
+    "inputs",
+    "profile",
+    "sources",
+    "music",
+    "evidence",
+    "warnings",
+    "limits"
+  ],
+  "title": "AnalysisBundle",
+  "type": "object"
+}

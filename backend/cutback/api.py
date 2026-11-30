@@ -7,8 +7,9 @@ import shutil
 from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import jobs
 from .config import ROOT, ffmpeg_available, get_settings
@@ -19,6 +20,18 @@ from .schemas import JobCreated, JobView
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 app = FastAPI(title="Cutback API", version="0.1.0")
 CHUNK = 1024 * 1024
+
+
+# This entry point selects the legacy local profile. V2 never imports this app.
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+
+@app.middleware("http")
+async def local_legacy_only(request, call_next):
+    # testclient is Starlette's in-process transport, not a network address.
+    if not request.client or request.client.host not in ("127.0.0.1", "::1", "testclient"):
+        return JSONResponse({"detail": "Local legacy profile only"}, status_code=403)
+    return await call_next(request)
 
 
 def _save_uploads(job_id: str, files: list[UploadFile], sub: str, exts: set[str], prefix: str) -> list[str]:

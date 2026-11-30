@@ -1,0 +1,1515 @@
+{
+  "envelope": {
+    "schema_version": 1,
+    "workspace_id": "w_demo",
+    "project_id": "p_fixture",
+    "revision": 1,
+    "brand_profile_version_id": null,
+    "fps": {
+      "num": 30,
+      "den": 1
+    },
+    "canvas": {
+      "width": 720,
+      "height": 1280
+    },
+    "assets": [],
+    "sequence": [],
+    "captions": [],
+    "music": null,
+    "render": {
+      "format": "mp4",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate": 48000,
+      "fit": "cover"
+    },
+    "created_at": "2026-11-29T00:00:00Z",
+    "updated_at": "2026-11-29T00:01:00Z"
+  },
+  "registry": [
+    {
+      "id": "a",
+      "kind": "video",
+      "label": "a",
+      "registry_version": 1,
+      "frame_count": 6,
+      "has_audio": true,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "b",
+      "kind": "video",
+      "label": "b",
+      "registry_version": 1,
+      "frame_count": 1000,
+      "has_audio": false,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "bed",
+      "kind": "music",
+      "label": "bed",
+      "registry_version": 1,
+      "frame_count": 8,
+      "has_audio": true,
+      "width": null,
+      "height": null
+    }
+  ],
+  "states": {
+    "empty": {
+      "assets": [],
+      "sequence": [],
+      "captions": [],
+      "music": null
+    },
+    "one": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "two": {
+      "assets": [
+        "a",
+        "b"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        },
+        {
+          "id": "right",
+          "asset_id": "b",
+          "src_in": 5,
+          "src_out": 9,
+          "start": 6,
+          "end": 10,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "right",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "cue": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [
+        {
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold",
+          "origin": "manual"
+        }
+      ],
+      "music": null
+    },
+    "bed": {
+      "assets": [
+        "a",
+        "bed"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": {
+        "asset_id": "bed",
+        "src_in": 7,
+        "gain_milli": 350,
+        "mute": false
+      }
+    },
+    "one frame": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 5,
+          "src_out": 6,
+          "start": 0,
+          "end": 1,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "insert two": {
+      "assets": [
+        "b",
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        },
+        {
+          "id": "right",
+          "asset_id": "b",
+          "src_in": 5,
+          "src_out": 9,
+          "start": 6,
+          "end": 10,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "right",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "delete final": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [],
+      "captions": [],
+      "music": null
+    },
+    "trim tail": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 1,
+          "src_out": 4,
+          "start": 0,
+          "end": 3,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [
+        {
+          "id": "cue",
+          "start": 1,
+          "end": 3,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold",
+          "origin": "manual"
+        }
+      ],
+      "music": null
+    },
+    "trim ripple": {
+      "assets": [
+        "a",
+        "b"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 2,
+          "src_out": 4,
+          "start": 0,
+          "end": 2,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        },
+        {
+          "id": "right",
+          "asset_id": "b",
+          "src_in": 5,
+          "src_out": 9,
+          "start": 2,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "right",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "split gain mute": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 4,
+          "start": 0,
+          "end": 4,
+          "audio": {
+            "gain_milli": 360,
+            "mute": true
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        },
+        {
+          "id": "tail",
+          "asset_id": "a",
+          "src_in": 4,
+          "src_out": 6,
+          "start": 4,
+          "end": 6,
+          "audio": {
+            "gain_milli": 360,
+            "mute": true
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "tail",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "move": {
+      "assets": [
+        "a",
+        "b"
+      ],
+      "sequence": [
+        {
+          "id": "right",
+          "asset_id": "b",
+          "src_in": 5,
+          "src_out": 9,
+          "start": 0,
+          "end": 4,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "right",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        },
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 4,
+          "end": 10,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "replace": {
+      "assets": [
+        "a",
+        "b"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "b",
+          "src_in": 25,
+          "src_out": 31,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "caption only": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [
+        {
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "New",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold",
+          "origin": "manual"
+        }
+      ],
+      "music": null
+    },
+    "music controls": {
+      "assets": [
+        "a",
+        "bed"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": {
+        "asset_id": "bed",
+        "src_in": 7,
+        "gain_milli": 120,
+        "mute": true
+      }
+    },
+    "remove music": {
+      "assets": [
+        "a",
+        "bed"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "duration limit": {
+      "assets": [
+        "b"
+      ],
+      "sequence": [
+        {
+          "id": "long",
+          "asset_id": "b",
+          "src_in": 10,
+          "src_out": 910,
+          "start": 0,
+          "end": 900,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "long",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [],
+      "music": null
+    },
+    "inherited whitespace": {
+      "assets": [
+        "a"
+      ],
+      "sequence": [
+        {
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 0,
+          "src_out": 6,
+          "start": 0,
+          "end": 6,
+          "audio": {
+            "gain_milli": 1000,
+            "mute": false
+          },
+          "provenance": {
+            "origin": "manual",
+            "decision_id": "left",
+            "evidence_ids": [],
+            "reason": "",
+            "modified_fields": []
+          }
+        }
+      ],
+      "captions": [
+        {
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "﻿",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold",
+          "origin": "manual"
+        }
+      ],
+      "music": null
+    }
+  },
+  "cases": [
+    {
+      "name": "six frames",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6
+        }
+      ],
+      "expected": "one",
+      "affected": [
+        "left"
+      ]
+    },
+    {
+      "name": "one frame",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 0,
+          "src_in": 5,
+          "src_out": 6
+        }
+      ],
+      "expected": "one frame",
+      "affected": [
+        "left"
+      ]
+    },
+    {
+      "name": "insert two",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "right",
+          "asset_id": "b",
+          "at": 0,
+          "src_in": 5,
+          "src_out": 9
+        },
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6
+        }
+      ],
+      "expected": "insert two",
+      "affected": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "delete final",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "DeleteClip",
+          "id": "left"
+        }
+      ],
+      "expected": "delete final",
+      "affected": [
+        "cue",
+        "left"
+      ]
+    },
+    {
+      "name": "trim tail",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 1,
+          "src_out": 4
+        }
+      ],
+      "expected": "trim tail",
+      "affected": [
+        "cue",
+        "left"
+      ]
+    },
+    {
+      "name": "trim ripple",
+      "initial": "two",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 2,
+          "src_out": 4
+        }
+      ],
+      "expected": "trim ripple",
+      "affected": [
+        "left",
+        "right"
+      ],
+      "selection": {
+        "kind": "clip",
+        "id": "left"
+      }
+    },
+    {
+      "name": "split gain mute",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetClipGain",
+          "id": "left",
+          "gain_milli": 360
+        },
+        {
+          "type": "SetClipMute",
+          "id": "left",
+          "mute": true
+        },
+        {
+          "type": "SplitClip",
+          "id": "left",
+          "frame": 4,
+          "new_id": "tail"
+        }
+      ],
+      "expected": "split gain mute",
+      "affected": [
+        "left",
+        "tail"
+      ]
+    },
+    {
+      "name": "move",
+      "initial": "two",
+      "commands": [
+        {
+          "type": "ReorderClip",
+          "id": "right",
+          "to": 0
+        }
+      ],
+      "expected": "move",
+      "affected": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "replace",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "ReplaceClip",
+          "id": "left",
+          "asset_id": "b",
+          "src_in": 25
+        }
+      ],
+      "expected": "replace",
+      "affected": [
+        "left"
+      ]
+    },
+    {
+      "name": "nfc",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": "cue",
+      "affected": [
+        "cue"
+      ]
+    },
+    {
+      "name": "caption only",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "UpdateCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "New",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": "caption only",
+      "affected": [
+        "cue"
+      ],
+      "selection": {
+        "kind": "caption",
+        "id": "cue"
+      }
+    },
+    {
+      "name": "remove caption",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "RemoveCaption",
+          "id": "cue"
+        }
+      ],
+      "expected": "one",
+      "affected": [
+        "cue"
+      ]
+    },
+    {
+      "name": "offset",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetMusic",
+          "asset_id": "bed",
+          "src_in": 7,
+          "gain_milli": 350,
+          "mute": false
+        }
+      ],
+      "expected": "bed",
+      "affected": [
+        "music"
+      ]
+    },
+    {
+      "name": "music controls",
+      "initial": "bed",
+      "commands": [
+        {
+          "type": "SetMusicGain",
+          "gain_milli": 120
+        },
+        {
+          "type": "SetMusicMute",
+          "mute": true
+        }
+      ],
+      "expected": "music controls",
+      "affected": [
+        "music"
+      ],
+      "selection": {
+        "kind": "music"
+      }
+    },
+    {
+      "name": "remove music",
+      "initial": "bed",
+      "commands": [
+        {
+          "type": "RemoveMusic"
+        }
+      ],
+      "expected": "remove music",
+      "affected": [
+        "music"
+      ]
+    },
+    {
+      "name": "range edit",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "UpdateCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "New",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": "caption only",
+      "affected": [
+        "cue"
+      ],
+      "selection": {
+        "kind": "range",
+        "start": 1,
+        "end": 5
+      }
+    },
+    {
+      "name": "duration limit",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "long",
+          "asset_id": "b",
+          "at": 0,
+          "src_in": 10,
+          "src_out": 910
+        }
+      ],
+      "expected": "duration limit",
+      "affected": [
+        "long"
+      ]
+    },
+    {
+      "name": "invalid second",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6
+        },
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 0,
+          "src_out": 7
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "zero duration",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 2,
+          "src_out": 2
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "negative source",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": -1,
+          "src_out": 1
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "end split",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SplitClip",
+          "id": "left",
+          "frame": 6,
+          "new_id": "new"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "duplicate split",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SplitClip",
+          "id": "left",
+          "frame": 1,
+          "new_id": "left"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "cross lane duplicate",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "a",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "caption overlap",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "other",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "caption outside",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 7,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "caption whitespace",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "﻿ ",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "forged origin",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold",
+          "origin": "gemini"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "silent clip",
+      "initial": "two",
+      "commands": [
+        {
+          "type": "SetClipMute",
+          "id": "right",
+          "mute": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "duration overflow",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "long",
+          "asset_id": "b",
+          "at": 0,
+          "src_in": 2,
+          "src_out": 903
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "unknown asset",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "foreign",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "wrong kind",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "bed",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "invalid index",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 1,
+          "src_in": 0,
+          "src_out": 6
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "invalid target",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 1,
+          "src_out": 2
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "bad operation",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "JsonPatch",
+          "path": "/sequence"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "unexpected field",
+      "initial": "empty",
+      "commands": [
+        {
+          "type": "AddClip",
+          "id": "left",
+          "asset_id": "a",
+          "at": 0,
+          "src_in": 0,
+          "src_out": 6,
+          "origin": "mock"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "strict bool",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetClipMute",
+          "id": "left",
+          "mute": 1
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "strict integer",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": false,
+          "src_out": 4
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "bad id",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "DeleteClip",
+          "id": "x/y"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "music absent",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetMusicMute",
+          "mute": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "offset exhausted",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetMusic",
+          "asset_id": "bed",
+          "src_in": 8,
+          "gain_milli": 350,
+          "mute": false
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "short replacement",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "ReplaceClip",
+          "id": "left",
+          "asset_id": "a",
+          "src_in": 1
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "caption already exists",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "AddCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "caption missing",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "UpdateCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 5,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "gain ceiling",
+      "initial": "one",
+      "commands": [
+        {
+          "type": "SetClipGain",
+          "id": "left",
+          "gain_milli": 1001
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "outside clip",
+      "initial": "two",
+      "commands": [
+        {
+          "type": "DeleteClip",
+          "id": "right"
+        }
+      ],
+      "expected": null,
+      "selection": {
+        "kind": "clip",
+        "id": "left"
+      }
+    },
+    {
+      "name": "outside caption",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 0,
+          "src_out": 2
+        }
+      ],
+      "expected": null,
+      "selection": {
+        "kind": "caption",
+        "id": "cue"
+      }
+    },
+    {
+      "name": "incidental cue loss",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "TrimClip",
+          "id": "left",
+          "src_in": 0,
+          "src_out": 2
+        }
+      ],
+      "expected": null,
+      "selection": {
+        "kind": "clip",
+        "id": "left"
+      }
+    },
+    {
+      "name": "outside range",
+      "initial": "cue",
+      "commands": [
+        {
+          "type": "UpdateCaption",
+          "id": "cue",
+          "start": 1,
+          "end": 6,
+          "text": "Café",
+          "x": 500,
+          "y": 700,
+          "size_px": 48,
+          "font_id": "demo-bold"
+        }
+      ],
+      "expected": null,
+      "selection": {
+        "kind": "range",
+        "start": 1,
+        "end": 5
+      }
+    },
+    {
+      "name": "whitespace in persisted cue prevents unrelated edit",
+      "initial": "inherited whitespace",
+      "commands": [
+        {
+          "type": "SetClipMute",
+          "id": "left",
+          "mute": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "remove inherited whitespace",
+      "initial": "inherited whitespace",
+      "commands": [
+        {
+          "type": "RemoveCaption",
+          "id": "cue"
+        }
+      ],
+      "expected": "one",
+      "affected": [
+        "cue"
+      ]
+    }
+  ]
+}

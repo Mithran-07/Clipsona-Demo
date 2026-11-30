@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "workspace_id": "w_demo",
+  "project_id": "p_fixture",
+  "revision": 3,
+  "brand_profile_version_id": null,
+  "fps": {
+    "num": 30,
+    "den": 1
+  },
+  "canvas": {
+    "width": 720,
+    "height": 1280
+  },
+  "assets": [
+    {
+      "id": "asset_1",
+      "kind": "video",
+      "label": "Slate",
+      "registry_version": 1,
+      "frame_count": 6,
+      "has_audio": true,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "id": "asset_2",
+      "kind": "video",
+      "label": "Product",
+      "registry_version": 1,
+      "frame_count": 120,
+      "has_audio": true,
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "sequence": [
+    {
+      "id": "seg_1",
+      "asset_id": "asset_1",
+      "src_in": 0,
+      "src_out": 6,
+      "start": 0,
+      "end": 6,
+      "audio": {
+        "mute": false,
+        "gain_milli": 1000
+      },
+      "provenance": {
+        "origin": "manual",
+        "decision_id": "seg_1",
+        "evidence_ids": [],
+        "reason": "",
+        "modified_fields": []
+      }
+    },
+    {
+      "id": "seg_2",
+      "asset_id": "asset_2",
+      "src_in": 15,
+      "src_out": 39,
+      "start": 6,
+      "end": 30,
+      "audio": {
+        "mute": false,
+        "gain_milli": 1000
+      },
+      "provenance": {
+        "origin": "manual",
+        "decision_id": "seg_2",
+        "evidence_ids": [],
+        "reason": "",
+        "modified_fields": [
+          "src_out"
+        ]
+      }
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap_1",
+      "text": "Aru Glow Studio",
+      "start": 1,
+      "end": 15,
+      "x": 500,
+      "y": 700,
+      "font_id": "demo-bold",
+      "size_px": 48,
+      "origin": "manual"
+    }
+  ],
+  "music": null,
+  "render": {
+    "format": "mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "fit": "cover"
+  },
+  "created_at": "2026-11-29T00:00:00Z",
+  "updated_at": "2026-11-29T00:02:00Z"
+}

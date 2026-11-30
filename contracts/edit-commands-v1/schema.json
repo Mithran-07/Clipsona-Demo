@@ -1,0 +1,728 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AddCaption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 640,
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "x": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "font_id": {
+          "const": "demo-bold",
+          "title": "Font Id",
+          "type": "string"
+        },
+        "size_px": {
+          "maximum": 100,
+          "minimum": 12,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "type": {
+          "const": "AddCaption",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "start",
+        "end",
+        "x",
+        "y",
+        "font_id",
+        "size_px",
+        "type"
+      ],
+      "title": "AddCaption",
+      "type": "object"
+    },
+    "AddClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "AddClip",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "at": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "At",
+          "type": "integer"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src Out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "asset_id",
+        "at",
+        "src_in",
+        "src_out"
+      ],
+      "title": "AddClip",
+      "type": "object"
+    },
+    "DeleteClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "DeleteClip",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "DeleteClip",
+      "type": "object"
+    },
+    "ItemSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "clip",
+            "caption"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "ItemSelection",
+      "type": "object"
+    },
+    "MusicSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "music",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "MusicSelection",
+      "type": "object"
+    },
+    "RangeSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "RangeSelection",
+      "type": "object"
+    },
+    "RemoveCaption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "RemoveCaption",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "RemoveCaption",
+      "type": "object"
+    },
+    "RemoveMusic": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "RemoveMusic",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "RemoveMusic",
+      "type": "object"
+    },
+    "ReorderClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ReorderClip",
+          "title": "Type",
+          "type": "string"
+        },
+        "to": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "To",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "to"
+      ],
+      "title": "ReorderClip",
+      "type": "object"
+    },
+    "ReplaceClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "ReplaceClip",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "asset_id",
+        "src_in"
+      ],
+      "title": "ReplaceClip",
+      "type": "object"
+    },
+    "SetClipGain": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "SetClipGain",
+          "title": "Type",
+          "type": "string"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "gain_milli"
+      ],
+      "title": "SetClipGain",
+      "type": "object"
+    },
+    "SetClipMute": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "SetClipMute",
+          "title": "Type",
+          "type": "string"
+        },
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "mute"
+      ],
+      "title": "SetClipMute",
+      "type": "object"
+    },
+    "SetMusic": {
+      "additionalProperties": false,
+      "properties": {
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        },
+        "type": {
+          "const": "SetMusic",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mute",
+        "gain_milli",
+        "type",
+        "asset_id",
+        "src_in"
+      ],
+      "title": "SetMusic",
+      "type": "object"
+    },
+    "SetMusicGain": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "SetMusicGain",
+          "title": "Type",
+          "type": "string"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "gain_milli"
+      ],
+      "title": "SetMusicGain",
+      "type": "object"
+    },
+    "SetMusicMute": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "SetMusicMute",
+          "title": "Type",
+          "type": "string"
+        },
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "mute"
+      ],
+      "title": "SetMusicMute",
+      "type": "object"
+    },
+    "SplitClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "SplitClip",
+          "title": "Type",
+          "type": "string"
+        },
+        "frame": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "new_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "New Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "frame",
+        "new_id"
+      ],
+      "title": "SplitClip",
+      "type": "object"
+    },
+    "TrimClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "TrimClip",
+          "title": "Type",
+          "type": "string"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src Out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "src_in",
+        "src_out"
+      ],
+      "title": "TrimClip",
+      "type": "object"
+    },
+    "UpdateCaption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 640,
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "x": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "font_id": {
+          "const": "demo-bold",
+          "title": "Font Id",
+          "type": "string"
+        },
+        "size_px": {
+          "maximum": 100,
+          "minimum": 12,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "type": {
+          "const": "UpdateCaption",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "start",
+        "end",
+        "x",
+        "y",
+        "font_id",
+        "size_px",
+        "type"
+      ],
+      "title": "UpdateCaption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Contract Version",
+      "type": "integer"
+    },
+    "base_revision": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Base Revision",
+      "type": "integer"
+    },
+    "operation_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "commands": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "AddCaption": "#/$defs/AddCaption",
+            "AddClip": "#/$defs/AddClip",
+            "DeleteClip": "#/$defs/DeleteClip",
+            "RemoveCaption": "#/$defs/RemoveCaption",
+            "RemoveMusic": "#/$defs/RemoveMusic",
+            "ReorderClip": "#/$defs/ReorderClip",
+            "ReplaceClip": "#/$defs/ReplaceClip",
+            "SetClipGain": "#/$defs/SetClipGain",
+            "SetClipMute": "#/$defs/SetClipMute",
+            "SetMusic": "#/$defs/SetMusic",
+            "SetMusicGain": "#/$defs/SetMusicGain",
+            "SetMusicMute": "#/$defs/SetMusicMute",
+            "SplitClip": "#/$defs/SplitClip",
+            "TrimClip": "#/$defs/TrimClip",
+            "UpdateCaption": "#/$defs/UpdateCaption"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/AddClip"
+          },
+          {
+            "$ref": "#/$defs/DeleteClip"
+          },
+          {
+            "$ref": "#/$defs/TrimClip"
+          },
+          {
+            "$ref": "#/$defs/SplitClip"
+          },
+          {
+            "$ref": "#/$defs/ReorderClip"
+          },
+          {
+            "$ref": "#/$defs/ReplaceClip"
+          },
+          {
+            "$ref": "#/$defs/SetClipGain"
+          },
+          {
+            "$ref": "#/$defs/SetClipMute"
+          },
+          {
+            "$ref": "#/$defs/AddCaption"
+          },
+          {
+            "$ref": "#/$defs/UpdateCaption"
+          },
+          {
+            "$ref": "#/$defs/RemoveCaption"
+          },
+          {
+            "$ref": "#/$defs/SetMusic"
+          },
+          {
+            "$ref": "#/$defs/SetMusicGain"
+          },
+          {
+            "$ref": "#/$defs/SetMusicMute"
+          },
+          {
+            "$ref": "#/$defs/RemoveMusic"
+          }
+        ]
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Commands",
+      "type": "array"
+    },
+    "selection": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "caption": "#/$defs/ItemSelection",
+              "clip": "#/$defs/ItemSelection",
+              "music": "#/$defs/MusicSelection",
+              "range": "#/$defs/RangeSelection"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ItemSelection"
+            },
+            {
+              "$ref": "#/$defs/MusicSelection"
+            },
+            {
+              "$ref": "#/$defs/RangeSelection"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selection"
+    },
+    "proposal_ref": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposal Ref"
+    }
+  },
+  "required": [
+    "contract_version",
+    "base_revision",
+    "operation_id",
+    "commands"
+  ],
+  "title": "EditTransaction",
+  "type": "object"
+}
