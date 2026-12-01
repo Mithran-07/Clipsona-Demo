@@ -234,6 +234,20 @@
           "title": "Pace",
           "type": "string"
         },
+        "preferred_hold_frames": {
+          "anyOf": [
+            {
+              "maximum": 900,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Hold Frames"
+        },
         "include_music": {
           "default": false,
           "title": "Include Music",

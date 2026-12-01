@@ -8,7 +8,7 @@ from cutback.v2.analysis.contracts import AnalysisBundle
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def ts(s):
+def ts(s, *, optional=()):
     if "$ref" in s:
         return s["$ref"].split("/")[-1]
     if "const" in s:
@@ -23,7 +23,13 @@ def ts(s):
     if kind == "object":
         if "properties" not in s:
             return "Record<string, " + ts(s["additionalProperties"]) + ">"
-        return "{\n" + "".join(f"  {name}: {ts(field)};\n" for name, field in s["properties"].items()) + "}"
+        return (
+            "{\n"
+            + "".join(
+                f"  {name}{'?' if name in optional else ''}: {ts(field)};\n" for name, field in s["properties"].items()
+            )
+            + "}"
+        )
     return {"integer": "number", "number": "number", "string": "string", "null": "null", "boolean": "boolean"}[kind]
 
 

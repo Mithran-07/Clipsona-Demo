@@ -37,6 +37,7 @@ export type Preferences = {
   reference_id: string | null;
   blend: boolean;
   pace: "reference" | "faster" | "slower";
+  preferred_hold_frames?: number | null;
   include_music: boolean;
   music_offset: number;
   music_gain: number;

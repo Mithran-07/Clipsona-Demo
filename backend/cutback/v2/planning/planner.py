@@ -9,6 +9,7 @@ from .. import edit_contract as cmd
 from ..analysis.equivalence import identities
 from ..projects import Problem
 from ..timeline import Audio, Music
+from .allocation import capacity_ranges, shot_cost
 from .contracts import Decision, EditorialIntent, Proposal
 
 
@@ -34,7 +35,11 @@ def music_for(bundle, p):
     m = bundle.music
     if not m or p.music_offset >= ceil(m.duration_seconds * 30):
         raise Problem(422, "MUSIC_OR_OFFSET_UNAVAILABLE")
-    pulses = [f - p.music_offset for f in m.beat_frames if f >= p.music_offset] if m.timing_origin == "detected" else []
+    pulses = (
+        [f - p.music_offset for f in m.beat_frames if p.music_offset <= f < ceil(m.duration_seconds * 30)]
+        if m.timing_origin == "detected"
+        else []
+    )
     return Music(asset_id=m.asset_id, src_in=p.music_offset, gain_milli=p.music_gain, mute=False), pulses
 
 
@@ -162,82 +167,121 @@ def plan(bundle, request, proposal_id, provider=None):
         warnings.append(f"Only {available} unique eligible frames. Review the shorter draft.")
     factor = {"reference": 1, "faster": 0.75, "slower": 1.5}[p.pace]
     budget = 64 - int(bool(music)) - int(bool(p.caption))
-    pos = 0
-    used = {}
-    decisions = []
-    pacing_evidence = [
-        next(e.id for e in bundle.evidence if e.asset_id == r.metadata.id and e.observation == "pacing") for r in refs
-    ]
-    while pos < goal and pool and budget:
-        desired = max(1, round(durations[len(decisions) % len(durations)] * factor))
 
-        def rank(entry, desired=desired):
-            c, start, end, score, priority = entry
-            match = min(1, (end - start) / desired)
-            return (
-                priority,
-                c.asset_id == (decisions[-1].asset_id if decisions else None),
-                c.id == (decisions[-1].candidate_id if decisions else None),
-                -round(score + 0.4 * match, 6),
-                used.get(c.id, 0),
-                c.asset_id,
-                c.src_in,
-                c.id,
-            )
+    def schedule(pool, hold, reserved=False):
+        remaining = budget
+        pos = 0
+        used = {}
+        decisions = []
+        reserved_cost = sum(shot_cost(item[0], p) for item in pool) if reserved else 0
+        pacing_evidence = [
+            next(e.id for e in bundle.evidence if e.asset_id == r.metadata.id and e.observation == "pacing")
+            for r in refs
+        ]
+        while pos < goal and pool and remaining:
+            desired = max(1, hold, round(durations[len(decisions) % len(durations)] * factor))
 
-        idx = min(range(len(pool)), key=lambda i: rank(pool[i]))
-        c, start, end, score, priority = pool[idx]
-        cost = 1 + int(c.has_audio and p.source_gain != 1000) + int(c.has_audio and p.source_audio == "mute")
-        if cost > budget:
-            break
-        budget -= cost
-        cap = min(end - start, goal - pos)
-        # A split inside the sole remaining continuous shot would create an invisible cut.
-        length = min(desired, cap) if len(pool) > 1 else cap
-        if len(pool) > 1 and p.align_pulses and pulses and pos + length < goal:
-            beat = min(
-                (b for b in pulses if pos < b <= pos + cap and abs(b - (pos + length)) <= 2),
-                default=None,
-                key=lambda b: (abs(b - (pos + length)), b),
+            def rank(entry, desired=desired):
+                c, start, end, score, priority = entry
+                match = min(1, (end - start) / desired)
+                return (
+                    priority,
+                    c.asset_id == (decisions[-1].asset_id if decisions else None),
+                    c.id == (decisions[-1].candidate_id if decisions else None),
+                    -round(score + 0.4 * match, 6),
+                    used.get(c.id, 0),
+                    c.asset_id,
+                    c.src_in,
+                    c.id,
+                )
+
+            idx = min(range(len(pool)), key=lambda i: rank(pool[i]))
+            c, start, end, score, priority = pool[idx]
+            cost = shot_cost(c, p)
+            if cost > remaining:
+                break
+            remaining -= cost
+            cap = min(end - start, goal - pos)
+            # A split inside the sole remaining continuous shot would create an invisible cut.
+            length = min(desired, cap) if len(pool) > 1 else cap
+            if len(pool) > 1 and p.align_pulses and pulses and pos + length < goal:
+                beat = min(
+                    (b for b in pulses if pos < b <= pos + cap and abs(b - (pos + length)) <= 2),
+                    default=None,
+                    key=lambda b: (abs(b - (pos + length)), b),
+                )
+                if beat is not None:
+                    length = beat - pos
+            if hold and 0 < goal - pos - length <= min(2, desired // 2) and cap == goal - pos:
+                length = cap
+            if reserved:
+                # Splitting a reserved span spends an extra clip and its audio operations.
+                # Leave enough commands for every other selected interval.
+                if length < end - start and remaining < reserved_cost:
+                    length = cap
+                if length == end - start:
+                    reserved_cost -= cost
+            evidence = [*c.evidence_ids[:2], *pacing_evidence]
+            if music and p.align_pulses and pulses:
+                evidence.extend(bundle.music.evidence_ids[:1])
+            reason = (
+                f"Planned hold {desired} frames. Selected {length} available frames "
+                f"with measured motion {c.visual.motion_mad:.1f} and brightness {c.visual.brightness_mean:.1f}."
             )
-            if beat is not None:
-                length = beat - pos
-        evidence = [*c.evidence_ids[:2], *pacing_evidence]
-        if music and p.align_pulses and pulses:
-            evidence.extend(bundle.music.evidence_ids[:1])
-        reason = (
-            f"Target {desired} frames from reference pacing. Selected {length} available frames "
-            f"with measured motion {c.visual.motion_mad:.1f} and brightness {c.visual.brightness_mean:.1f}."
-        )
-        if c.id in hints:
-            suggestion = hints[c.id][1]
-            reason += f" Fixture intent: {suggestion.explanation}."
-            evidence = list(dict.fromkeys([*evidence, *suggestion.evidence_ids]))
-        decisions.append(
-            Decision(
-                id=f"shot_{len(decisions) + 1}",
-                asset_id=c.asset_id,
-                candidate_id=c.id,
-                src_in=start,
-                src_out=start + length,
-                start=pos,
-                end=pos + length,
-                audio=Audio(
-                    mute=c.has_audio and p.source_audio == "mute", gain_milli=p.source_gain if c.has_audio else 1000
-                ),
-                evidence_ids=evidence,
-                reason=reason,
+            if c.id in hints:
+                suggestion = hints[c.id][1]
+                reason += f" Fixture intent: {suggestion.explanation}."
+                evidence = list(dict.fromkeys([*evidence, *suggestion.evidence_ids]))
+            decisions.append(
+                Decision(
+                    id=f"shot_{len(decisions) + 1}",
+                    asset_id=c.asset_id,
+                    candidate_id=c.id,
+                    src_in=start,
+                    src_out=start + length,
+                    start=pos,
+                    end=pos + length,
+                    audio=Audio(
+                        mute=c.has_audio and p.source_audio == "mute", gain_milli=p.source_gain if c.has_audio else 1000
+                    ),
+                    evidence_ids=evidence,
+                    reason=reason,
+                )
             )
-        )
-        pos += length
-        used[c.id] = used.get(c.id, 0) + length
-        pool = reserve(pool, keys, keys[c.asset_id], start, start + length)
+            pos += length
+            used[c.id] = used.get(c.id, 0) + length
+            pool = reserve(pool, keys, keys[c.asset_id], start, start + length)
+        return decisions, pos
+
+    preferred = p.preferred_hold_frames or 0
+    decisions, pos = schedule(pool, preferred)
     if pos < goal:
-        warnings.append("Command budget reached. Review the shorter draft or choose slower pacing.")
+        high_cost = max(shot_cost(item[0], p) for item in pool)
+        hold = max(preferred, ceil(goal / (budget // high_cost)))
+        # Even the cheapest, longest clips cannot beat this optimistic capacity bound.
+        bound = min(goal, sum(sorted((b - a for _, a, b, _, _ in pool), reverse=True)[:budget]))
+        if pos < bound:
+            alternate, frames = schedule(pool, hold)
+            if frames > pos:
+                decisions, pos = alternate, frames
+            if pos < bound:
+                ranges = capacity_ranges(pool, keys, p, budget, goal)
+                alternate, frames = schedule(ranges, hold, reserved=True)
+                if frames > pos:
+                    decisions, pos = alternate, frames
+        warnings.append(
+            "Reference or preferred holds competed with the command budget. Duration takes priority within eligible ranges."
+        )
+    if pos < goal:
+        warnings.append(
+            "Command capacity limits this draft: each eligible interval needs its own clip command and requested audio operations."
+        )
     if music and pos + music.src_in > ceil(bundle.music.duration_seconds * 30):
         warnings.append("Music ends before the last frame. The remaining bed is silent.")
     if any(d.end - d.start != max(1, round(durations[i % len(durations)] * factor)) for i, d in enumerate(decisions)):
-        warnings.append("Some shot lengths were adjusted for available ranges, duration or detected pulses.")
+        warnings.append(
+            "Shot lengths reflect selected holds, available ranges, duration and any active pulse alignment."
+        )
     unsupported = (
         ["Free-text brief retained for review. Only structured editing preferences were applied."]
         if p.creative_brief or bundle.inputs.creative_brief
@@ -277,7 +321,13 @@ def plan(bundle, request, proposal_id, provider=None):
         caption=caption,
         warnings=warnings,
         unsupported=unsupported,
-        aligned_cuts=sum(any(abs(d.end - b) <= 2 for b in pulses) for d in decisions[:-1]) if pulses else None,
+        aligned_cuts=sum(
+            any(abs(d.end - b) <= 2 for b in pulses)
+            for d in decisions[:-1]
+            if d.end + music.src_in < ceil(bundle.music.duration_seconds * 30)
+        )
+        if pulses
+        else None,
     )
 
 

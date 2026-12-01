@@ -172,6 +172,9 @@ export async function firstCut(w:string,p:string,csrf:string,base:Revision,id:st
     body:JSON.stringify({base_revision:base.doc.revision,analysis_id:id,bundle_id:bundle,preferences})
   });
 }
+export const discardFirstCut=(w:string,p:string,csrf:string,id:string)=>
+  request<{discarded:boolean}>(projectURL(w,p)+"/first-cuts/"+id,{method:"DELETE",
+    headers:{"X-CSRF-Token":csrf,"Idempotency-Key":crypto.randomUUID()}});
 export const approveFirstCut=(w:string,p:string,csrf:string,id:string,base:number,key:string)=>
   revision(projectURL(w,p)+"/first-cuts/"+id+"/approve",{method:"POST",
     headers:{"Content-Type":"application/json","X-CSRF-Token":csrf,"Idempotency-Key":key,"If-Match":'"rev-'+base+'"'},body:"{}"});

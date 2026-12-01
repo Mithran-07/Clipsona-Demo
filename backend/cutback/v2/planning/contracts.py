@@ -17,6 +17,7 @@ class Preferences(Wire):
     reference_id: ID | None = None
     blend: bool = False
     pace: Literal["reference", "faster", "slower"] = "reference"
+    preferred_hold_frames: Duration | None = Field(default=None, exclude_if=lambda value: value is None)
     include_music: bool = False
     music_offset: Frame = 0
     music_gain: Gain = 300

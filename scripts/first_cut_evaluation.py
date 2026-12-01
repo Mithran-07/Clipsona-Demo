@@ -59,7 +59,11 @@ def metrics(bundle, draft):
         mean_frames=mean(lengths),
         median_distance=abs(median(lengths) - median(target)),
         evidence_complete=linked / len(lengths),
-        aligned_cuts=sum(any(abs(s["end"] - p) <= 2 for p in pulses) for s in draft["decisions"][:-1])
+        aligned_cuts=sum(
+            any(abs(s["end"] - p) <= 2 for p in pulses)
+            for s in draft["decisions"][:-1]
+            if s["end"] + draft["music"]["src_in"] < m["duration_seconds"] * 30
+        )
         if pulses
         else None,
     )

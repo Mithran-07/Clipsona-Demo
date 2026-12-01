@@ -205,3 +205,18 @@ def test_discarded_review_never_rebinds_to_reused_key(context):
     assert second != first
     assert api.post(old + "/approve", headers=key(1), json={}).status_code == 404
     assert api.get(url + "/timeline").json()["revision"] == 1
+
+
+def test_preferred_hold_review_identity(context):
+    api, _, url, body, _ = context
+    headers = key(1)
+    old = api.post(url + "/first-cuts", json=body, headers=headers)
+    assert old.status_code == 200 and "preferred_hold_frames" not in old.json()["preferences"]
+    options = dict(body["preferences"], preferred_hold_frames=24)
+    selected = dict(body, preferences=options)
+    assert api.post(url + "/first-cuts", json=selected, headers=headers).status_code == 409
+    fresh = key(1)
+    a = api.post(url + "/first-cuts", json=selected, headers=fresh)
+    assert a.status_code == 200 and a.json()["preferences"]["preferred_hold_frames"] == 24
+    assert api.post(url + "/first-cuts", json=selected, headers=fresh).json() == a.json()
+    assert api.get(url + "/timeline").json()["revision"] == 1

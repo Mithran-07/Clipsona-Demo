@@ -1,0 +1,10 @@
+# CP4-B3 review backlog
+
+| Question for review | Evidence available now | Proposed evaluation gate |
+|---|---|---|
+| Which music pulses should influence a cut? | CP4-B2 respects the existing reliable onset list, offset and active bed. It can move a cut within two frames. The synthetic pulse case preserves duration, and an unknown pulse estimate falls back to reference pacing. | Author pulse, offbeat, irregular and short-bed controls. Measure active-bed timing error, duration and bounds. Obtain authorized music and blinded human labels before deciding whether alignment sounds preferable. |
+| Which audio joins are audible or interrupt speech? | Mute, gain and budget accounting passed. Current source activity is an energy measurement. Source time codes and synthetic tones establish sync. | Use authorized speech with labeled pauses and interruption points, inspect waveform discontinuities and compare listening outcomes. Review any proposal for speech processing separately. |
+| Which pace and coverage trade-offs do creators prefer? | A 24-frame preference changed a 60-shot schedule to 15 shots. Under asymmetric command costs the allocator favors capacity. No human preference or time-savings data exists. | Use the five CP4-A permission-controlled scenarios and human scorecards. Blind the comparison and record acceptance, correction count and duration misses. |
+| What remains unresolved from analysis and export? | Zoom false cuts, low-signal misses, visually ambiguous inserts, partial overlaps and the earlier intermittent final-download timeout remain documented. | Retain labeled regression controls and private render status capture. Investigate only on new evidence and preserve the existing approval and resource limits. |
+
+Creator-selected opening/closing ranges are a **CP4-C design prerequisite**. They need a scoped candidate/range picker, conflict handling for shared picture positions, explicit pre-reservation at each end, and review/approval binding. The scheduling work here has no semantic hook classifier. No CP4-B3 implementation is included.
