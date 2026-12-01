@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "reference",
+            "original",
+            "music"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "permission": {
+          "$ref": "#/$defs/Permission"
+        },
+        "lighting": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Lighting",
+          "type": "string"
+        },
+        "camera_motion": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Camera Motion",
+          "type": "string"
+        },
+        "editing_characteristics": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Editing Characteristics",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "path",
+        "sha256",
+        "permission",
+        "lighting",
+        "camera_motion",
+        "editing_characteristics"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "MusicPreference": {
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "default": false,
+          "title": "Include",
+          "type": "boolean"
+        },
+        "gain_milli": {
+          "default": 300,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        },
+        "offset_frames": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset Frames",
+          "type": "integer"
+        },
+        "align_pulses": {
+          "default": false,
+          "title": "Align Pulses",
+          "type": "boolean"
+        }
+      },
+      "title": "MusicPreference",
+      "type": "object"
+    },
+    "Permission": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "self_recorded",
+            "explicit_permission",
+            "license",
+            "synthetic"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "confirmed_for_local_edit_and_review": {
+          "const": true,
+          "title": "Confirmed For Local Edit And Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "basis",
+        "evidence_ref",
+        "confirmed_for_local_edit_and_review"
+      ],
+      "title": "Permission",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "dataset_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "product",
+        "travel-lifestyle",
+        "talking-head",
+        "food-local-business",
+        "event-highlight"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "media_kind": {
+      "enum": [
+        "real",
+        "synthetic"
+      ],
+      "title": "Media Kind",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "maxItems": 11,
+      "minItems": 2,
+      "title": "Assets",
+      "type": "array"
+    },
+    "creative_brief": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Creative Brief",
+      "type": "string"
+    },
+    "target_frames": {
+      "maximum": 900,
+      "minimum": 1,
+      "title": "Target Frames",
+      "type": "integer"
+    },
+    "reference_preference": {
+      "enum": [
+        "single",
+        "blend"
+      ],
+      "title": "Reference Preference",
+      "type": "string"
+    },
+    "reference_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Path"
+    },
+    "pace": {
+      "default": "reference",
+      "enum": [
+        "reference",
+        "faster",
+        "slower"
+      ],
+      "title": "Pace",
+      "type": "string"
+    },
+    "source_audio": {
+      "enum": [
+        "retain",
+        "mute"
+      ],
+      "title": "Source Audio",
+      "type": "string"
+    },
+    "source_gain_milli": {
+      "default": 1000,
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Source Gain Milli",
+      "type": "integer"
+    },
+    "music": {
+      "$ref": "#/$defs/MusicPreference"
+    },
+    "opening_caption": {
+      "default": "",
+      "maxLength": 160,
+      "title": "Opening Caption",
+      "type": "string"
+    },
+    "expected_characteristics": {
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Expected Characteristics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "category",
+    "media_kind",
+    "assets",
+    "creative_brief",
+    "target_frames",
+    "reference_preference",
+    "source_audio",
+    "music",
+    "expected_characteristics"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

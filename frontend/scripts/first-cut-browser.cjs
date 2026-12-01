@@ -7,19 +7,29 @@ const {execFileSync}=require("node:child_process");
 async function qualify({page,button,field,upload,read,save,snap,evidence,py,python,root,assistant=false}) {
   const write=(name,data)=>{const path=join(evidence,name+".json");fs.writeFileSync(path,JSON.stringify(data,null,2));return path};
   const evaluate=(mode,a,b)=>JSON.parse(execFileSync(python,["scripts/first_cut_evaluation.py",mode,a,b],{encoding:"utf8"}));
+  const profiling=process.env.CP4A_PROFILE==="1";
+  const workerMs=job=>Date.parse(job.finished_at)-Date.parse(job.started_at);
+  const timing={uploads:[],renders:[]};
   py("from cp3b_fixtures import generate;from pathlib import Path;import sys;generate(Path(sys.argv[1])/'inputs', frame_markers="+(assistant?"True":"False")+")");
   const assets={};
-  for(const name of ["rapid.mp4","slow.mp4","tone.mp4","quiet.mp4","pulse.wav"])assets[name]=await upload(name,name.endsWith(".wav")?"music":"video");
+  for(const name of ["rapid.mp4","slow.mp4","tone.mp4","quiet.mp4","pulse.wav"]){
+    const start=performance.now();
+    assets[name]=await upload(name,name.endsWith(".wav")?"music":"video");
+    timing.uploads.push({name,register_ms:performance.now()-start});
+  }
   await button("Analysis").click();
   for(const [name,role] of [["rapid.mp4","reference"],["slow.mp4","reference"],["tone.mp4","source"],["quiet.mp4","source"]]){
     await field("Analysis role for "+name).selectOption(role);
   }
   await field("Analysis music").selectOption(assets["pulse.wav"].id);
   await field("I have rights to analyze these assets").check();
+  const analysisStart=performance.now();
   await button("Start analysis").click();
   await page.getByText("Reference median shot durations differ by at least 2×",{exact:true}).waitFor({timeout:130000});
+  timing.analysis_ui_ms=performance.now()-analysisStart;
   assert.equal(await button("Generate first cut").isEnabled(),false);
   const job=(await read(root+"/analyses")).items[0];
+  timing.analysis_worker_ms=workerMs(job);
   const bundle=await read(root+"/analyses/"+job.id+"/bundle");
   const input=write("bundle",bundle);
   await field("Opening caption").fill("I");
@@ -45,19 +55,38 @@ async function qualify({page,button,field,upload,read,save,snap,evidence,py,pyth
   assert.ok(rapid.shots>slow.shots*2);
   assert.equal(rapid.actual,360);assert.equal(slow.actual,360);
   const publishing=page.waitForResponse(r=>r.url().endsWith("/approve")&&r.request().method()==="POST");
+  const approvalStart=performance.now();
   await button("Approve first cut").click();const pub=await publishing;assert.equal(pub.status(),200,await pub.text());
   await page.locator(".save-state").filter({hasText:"Saved · r2"}).waitFor();
   const generated=await read(root+"/timeline");
   assert.equal(generated.sequence.length,slow.shots);
   assert.ok(generated.sequence.every(s=>s.provenance.origin==="heuristic"));
+  if(profiling){
+    await page.waitForFunction(()=>document.querySelector(".screen.program video")?.readyState>=2,null,{timeout:15000});
+    timing.approval_to_program_ready_ms=performance.now()-approvalStart;
+    timing.browser_animation_intervals_ms=await page.evaluate(()=>new Promise(resolve=>{
+      const intervals=[];
+      let previous;
+      function sample(now){
+        if(previous!==undefined)intervals.push(now-previous);
+        previous=now;
+        if(intervals.length===20)resolve(intervals);
+        else requestAnimationFrame(sample);
+      }
+      requestAnimationFrame(sample);
+    }));
+  }
   async function render(doc){
+    const start=performance.now();
     const creating=page.waitForResponse(r=>r.url()===root+"/renders"&&r.request().method()==="POST");
     await button("Export MP4").click();const job=await (await creating).json();assert.equal(job.revision,doc.revision);
     const link=page.getByRole("link",{name:"Download MP4"}).and(page.locator('a[href*="/'+job.id+'/content"]'));
     await link.waitFor({timeout:180000});
+    const readyMs=performance.now()-start;
     const pending=page.waitForEvent("download");await link.click();const item=await pending;
     const file=join(evidence,"revision-"+doc.revision+".mp4");await item.saveAs(file);
     const status=await read(root+"/renders/"+job.id);const digest=createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+    timing.renders.push({revision:doc.revision,download_ready_ms:readyMs,worker_ms:workerMs(status)});
     assert.equal(status.output.sha256,digest);
     const measured=evaluate("decode",file,write("timeline-"+doc.revision,doc));
     await snap("export-"+doc.revision,doc.revision);
@@ -67,6 +96,7 @@ async function qualify({page,button,field,upload,read,save,snap,evidence,py,pyth
   if(assistant) {
     const edits=await require("./assistant-browser.cjs").qualify({page,root,button,field,read,save,snap,render,
       generated,first,assets,write,evidence,python});
+    if(profiling)write("cp4a-stage-timing",timing);
     return {rapid,slow,first,...edits};
   }
   const selected=generated.sequence.find(s=>s.asset_id===assets["tone.mp4"].id && s.end-s.start>=8);
@@ -84,6 +114,7 @@ async function qualify({page,button,field,upload,read,save,snap,evidence,py,pyth
   assert.ok(second.measured.caption_width>first.measured.caption_width+50);
   assert.deepEqual(await read(root+"/versions/2"),generated);
   assert.equal(createHash("sha256").update(await (await page.request.get(root+"/renders/"+first.id+"/content")).body()).digest("hex"),first.sha256);
+  if(profiling)write("cp4a-stage-timing",timing);
   return {rapid,slow,first,second};
 }
 module.exports={qualify};
