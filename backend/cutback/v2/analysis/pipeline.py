@@ -10,7 +10,7 @@ from .. import projects, store
 from ..assets.service import MediaService
 from ..projects import Problem
 from . import contracts as c
-from . import measure
+from . import equivalence, measure
 from .providers import Budget, FixtureProvider, FixtureSpeech, ProviderError, SemanticRequest, interpret, transcript
 
 
@@ -70,6 +70,9 @@ def analyze(database, scope, inputs, expected_key, stage, *, provider=None):
     music = None
     budget = Budget(time.monotonic() + 90, 64, Event())
 
+    decoded = {}
+    visual_groups = {}
+    reference_pictures = set()
     for aid, (ref, meta) in items.items():
         role = "references" if aid in inputs.references else "music" if aid == inputs.music else "sources"
         stage(role)
@@ -127,6 +130,28 @@ def analyze(database, scope, inputs, expected_key, stage, *, provider=None):
         if role == "music":
             music = c.MusicAnalysis(**rhythm.model_dump(), asset_id=aid, master_sha256=master, evidence_ids=ids)
             continue
+        original = media.resolve(scope, aid, "source")
+        if original.path.is_symlink() or original.size != meta["original_bytes"]:
+            raise Problem(409, "ANALYSIS_ORIGINAL_MISMATCH")
+        sha = meta["original_sha256"]
+        with original.path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != sha:
+                raise Problem(409, "ANALYSIS_ORIGINAL_MISMATCH")
+        if sha not in decoded:
+            decoded[sha] = equivalence.frame_identity(original.path, meta["original"])
+        signature = decoded[sha]
+        if signature is None:
+            warnings.append(f"{ref.label}: exact picture and audio comparison unavailable. Review possible overlaps.")
+        else:
+            record("decoded_identity", 0, count, "measured", signature, {"method": equivalence.METHOD})
+            picture = signature["picture"]
+            if role == "references":
+                reference_pictures.add(picture)
+            elif picture in reference_pictures:
+                raise Problem(422, "REFERENCE_VISUAL_MATCH")
+            else:
+                visual_groups.setdefault(picture, []).append((ref, signature["audio"]))
+
         rgb = measure.images(path.path, ref)
         starts, visual = measure.measures(rgb, inputs.scene_threshold)
         del rgb
@@ -138,8 +163,13 @@ def analyze(database, scope, inputs, expected_key, stage, *, provider=None):
             count,
             "heuristic",
             {"starts": starts},
-            {"threshold_rgb_mad": inputs.scene_threshold, "width": measure.WIDTH, "height": measure.HEIGHT},
-            "Large frame differences can include flashes or motion",
+            {
+                "threshold_rgb_mad": inputs.scene_threshold,
+                "width": measure.WIDTH,
+                "height": measure.HEIGHT,
+                "transient_policy": "exposure-return/1",
+            },
+            "Brief uniform exposure returns may include intentional inserts. Motion can resemble a cut.",
         )
         record("visual", 0, count, "measured", full.model_dump(), {"sampling": "all conform frames at 64x48"})
         if role == "references":
@@ -274,6 +304,17 @@ def analyze(database, scope, inputs, expected_key, stage, *, provider=None):
         )
         warnings.extend(f"{aid}: {w}" for w in local_warnings)
     stage("aggregation")
+    for group in visual_groups.values():
+        if len(group) > 1:
+            names = ", ".join(f"{ref.label} ({ref.id})" for ref, _ in group)
+            audio_note = (
+                "Source audio differs or is absent on some versions. Retain audio to keep the alternatives."
+                if len({audio for _, audio in group}) > 1
+                else "Audio matches, including track absence."
+            )
+            warnings.append(
+                f"Exact decoded pictures: {names}. {audio_note} Select only the preferred original to override."
+            )
     for s in sources:
         s.exact_duplicate_sources = [
             o.metadata.id for o in sources if o.metadata.id != s.metadata.id and o.original_sha256 == s.original_sha256

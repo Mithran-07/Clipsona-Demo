@@ -67,6 +67,29 @@ def audio(path, frames):
     return np.frombuffer(raw, "<f4").reshape(-1, 2)
 
 
+def scene_starts(rgb, shifts, threshold):
+    edges = np.flatnonzero(shifts >= threshold).tolist()
+    suppressed = set()
+    for i, (start, end) in enumerate(zip(edges, edges[1:], strict=False)):
+        # Only a short, isolated excursion with observed context on both sides.
+        if end - start > 3 or start < 2 or end + 1 >= len(rgb):
+            continue
+        if (i and start - edges[i - 1] <= 3) or (i + 2 < len(edges) and edges[i + 2] - end <= 3):
+            continue
+        base = rgb[start - 1].astype(np.int16)
+        if np.abs(rgb[end] - base).mean() > 6 or max(shifts[start - 1], shifts[end + 1]) > 6:
+            continue
+        # An additive exposure step moves most pixels and channels together.
+        for frame in rgb[start:end]:
+            difference = frame - base
+            offset = difference.mean()
+            if abs(offset) < threshold or np.abs(difference - offset).mean() > 8:
+                break
+        else:
+            suppressed.update((start, end))
+    return [0, *(index for index in edges if index not in suppressed)]
+
+
 def measures(rgb, threshold):
     # Per-frame features keep peak working memory independent of feature count.
     brightness, sharpness, delta = [], [], []
@@ -80,7 +103,7 @@ def measures(rgb, threshold):
         delta.append(float(np.abs(image - previous).mean()) if previous is not None else 0.0)
         previous = image
     shifts = np.array(delta)
-    bounds = [0, *map(int, np.flatnonzero(shifts >= threshold))]
+    bounds = scene_starts(rgb, shifts, threshold)
     if len(bounds) > 240:
         raise Problem(413, "ANALYSIS_SHOT_LIMIT")
 

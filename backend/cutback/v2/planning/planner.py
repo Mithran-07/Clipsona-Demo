@@ -6,6 +6,7 @@ from math import ceil
 from pydantic import ValidationError
 
 from .. import edit_contract as cmd
+from ..analysis.equivalence import identities
 from ..projects import Problem
 from ..timeline import Audio, Music
 from .contracts import Decision, EditorialIntent, Proposal
@@ -37,12 +38,41 @@ def music_for(bundle, p):
     return Music(asset_id=m.asset_id, src_in=p.music_offset, gain_milli=p.music_gain, mute=False), pulses
 
 
-def unique_sources(bundle):
-    seen = set()
-    for s in bundle.sources:
-        if s.original_sha256 not in seen:
-            yield s
-        seen.add(s.original_sha256)
+def unique_sources(bundle, source_audio="retain"):
+    """First eligible selected source represents each interchangeable group."""
+    signatures = identities(bundle)
+    originals, groups = set(), set()
+    for source in bundle.sources:
+        if source.original_sha256 in originals:
+            continue
+        originals.add(source.original_sha256)
+        signature = signatures.get(source.metadata.id)
+        if signature:
+            key = (signature["picture"], signature["audio"] if source_audio == "retain" else None)
+            if key in groups:
+                continue
+            groups.add(key)
+        yield source
+
+
+def visual_keys(bundle):
+    signatures = identities(bundle)
+    return {s.metadata.id: signatures.get(s.metadata.id, {}).get("picture", s.original_sha256) for s in bundle.sources}
+
+
+def reserve(pool, keys, picture, start, end):
+    """Consume a half-open picture range across every eligible audio version."""
+    remaining = []
+    for item in pool:
+        candidate, left, right, score, priority = item
+        if keys[candidate.asset_id] != picture or right <= start or left >= end:
+            remaining.append(item)
+            continue
+        if left < start:
+            remaining.append((candidate, left, start, score, priority))
+        if right > end:
+            remaining.append((candidate, end, right, score, priority))
+    return remaining
 
 
 def checked_intent(provider, bundle, p, sources):
@@ -77,7 +107,7 @@ def plan(bundle, request, proposal_id, provider=None):
     ref_light = sum(r.visual.brightness_mean * r.metadata.frame_count for r in refs) / sum(
         r.metadata.frame_count for r in refs
     )
-    sources = list(unique_sources(bundle))
+    sources = list(unique_sources(bundle, p.source_audio))
     warnings = []
     origin = "deterministic"
     hints = {}
@@ -100,8 +130,12 @@ def plan(bundle, request, proposal_id, provider=None):
         warnings.append("No reliable pulses after the music offset. Used reference pacing.")
     if any(s.transcript and s.transcript.origin == "mocked" for s in sources):
         warnings.append("Fixture transcripts excluded from cut and caption decisions.")
-    if len(sources) != len(bundle.sources):
+    if len({s.original_sha256 for s in bundle.sources}) != len(bundle.sources):
         warnings.append("Byte-identical original footage excluded.")
+    if len(sources) < len({s.original_sha256 for s in bundle.sources}):
+        warnings.append(
+            "Exact decoded picture duplicates share one representative under the selected source-audio preference."
+        )
     pool = []
     for source in sources:
         for c in source.candidates:
@@ -118,7 +152,11 @@ def plan(bundle, request, proposal_id, provider=None):
                 + 0.05 * (active if p.source_audio == "retain" else 0)
             )
             pool.append((c, start, end, score, hint[0] if hint else 99))
-    available = sum(end - start for _, start, end, _, _ in pool)
+    keys = visual_keys(bundle)
+    # At most MAX_TOTAL frame positions across the admitted selection, including hinted subranges.
+    available = len({(keys[c.asset_id], f) for c, start, end, _, _ in pool for f in range(start, end)})
+    if len({keys[s.metadata.id] for s in sources}) < len(sources):
+        warnings.append("Matching pictures share one frame budget. Audio versions remain eligible on unused ranges.")
     goal = min(available, p.duration_frames)
     if goal < p.duration_frames:
         warnings.append(f"Only {available} unique eligible frames. Review the shorter draft.")
@@ -193,10 +231,7 @@ def plan(bundle, request, proposal_id, provider=None):
         )
         pos += length
         used[c.id] = used.get(c.id, 0) + length
-        if start + length == end:
-            pool.pop(idx)
-        else:
-            pool[idx] = (c, start + length, end, score, priority)
+        pool = reserve(pool, keys, keys[c.asset_id], start, start + length)
     if pos < goal:
         warnings.append("Command budget reached. Review the shorter draft or choose slower pacing.")
     if music and pos + music.src_in > ceil(bundle.music.duration_seconds * 30):
@@ -250,8 +285,9 @@ def transaction(bundle, proposal):
     """Resolve all planner picks again and compile only the supported CP2-A instructions."""
     seq = []
     ranges = {}
+    keys = visual_keys(bundle)
     pos = 0
-    eligible = {s.metadata.id for s in unique_sources(bundle)}
+    eligible = {s.metadata.id for s in unique_sources(bundle, proposal.preferences.source_audio)}
     prefs = proposal.preferences
     refs = reference_set(bundle, prefs)
     music, _ = music_for(bundle, prefs)
@@ -278,7 +314,7 @@ def transaction(bundle, proposal):
         context_evidence.update(bundle.music.evidence_ids)
     for i, d in enumerate(proposal.decisions):
         c = bundle.candidate(d.asset_id, d.candidate_id)
-        seen = ranges.setdefault(c.id, [])
+        seen = ranges.setdefault(keys[c.asset_id], [])
         valid = set(c.evidence_ids) & set(d.evidence_ids)
         if (
             d.asset_id not in eligible

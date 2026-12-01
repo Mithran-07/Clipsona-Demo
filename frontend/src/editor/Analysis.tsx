@@ -62,16 +62,17 @@ export function Analysis({w,p,token,assets,session,onOpen}:{w:string;p:string;to
       {assets.filter(a=>a.kind==="music").map(a=><option key={a.id} value={a.id}>{a.label}</option>)}</select></label>
     <label className="check"><input type="checkbox" checked={rights} onChange={e=>confirm(e.target.checked)}/>I have rights to analyze these assets</label>
     <button disabled={busy||processing||!rights||refs.length<1||refs.length>3||sources.length<1||sources.length>8} onClick={start}>Start analysis</button>
-    {job&&<p role="status">Analysis {job.state}{job.state==="running"?" · "+job.stage:""} {job.error_code}</p>}
+    {job&&<p role="status">Analysis {job.state}{job.state==="running"?" · "+job.stage:""} {job.error_code==="REFERENCE_VISUAL_MATCH"?"A selected original has the same decoded pictures as a reference. Exclude one and run analysis again.":job.error_code}</p>}
     {error&&<p role="alert">{error}</p>}
     {bundle&&<><h3>Measured reference pacing</h3>
       <p>{bundle.profile.pacing.shot_count} shots · {bundle.profile.pacing.cuts_per_10s.toFixed(1)} cuts per 10 s</p>
       {bundle.profile.references.map(r=><p key={r.metadata.id}><strong>{r.metadata.label}</strong> · {r.pacing.shot_count} shots · median {r.pacing.median_frames} frames</p>)}
-      <p>Heuristic scene boundaries · mean RGB change ≥ {bundle.inputs.scene_threshold}</p>
+      <p>Heuristic scene boundaries · mean RGB change ≥ {bundle.inputs.scene_threshold}{bundle.profile.pipeline==="conform-analysis/2"?" · brief uniform exposure returns filtered":""}</p>
       <p>Unknown · {bundle.profile.unknown.join(", ").replaceAll("_"," ")}</p>
       {bundle.warnings.map(v=><p key={v}>{v}</p>)}
       {bundle.music&&<p>Music · {bundle.music.tempo_bpm===null?"tempo unknown":bundle.music.tempo_bpm.toFixed(1)+" estimated BPM"}</p>}
-      <h3>Original footage candidates</h3>{bundle.sources.map(s=><div key={s.metadata.id}>
+      <h3>Original footage candidates</h3>
+      {bundle.profile.pipeline==="conform-analysis/2"&&<p>Review similar takes and partial overlaps manually. Automatic grouping compares complete decoded pictures.</p>}{bundle.sources.map(s=><div key={s.metadata.id}>
         <strong>{s.metadata.label}</strong>{s.candidates.map(c=><p key={c.id}>Frames [{c.src_in}, {c.src_out}) · mean brightness {c.visual.brightness_mean.toFixed(1)}
           {c.semantic.map(n=><span key={n.evidence_id}> · {n.origin} · {n.text}</span>)}</p>)}</div>)}</>}
     {bundle&&job&&<FirstCut key={bundle.bundle_id} bundle={bundle} job={job.id} session={session} onOpen={onOpen}/>}

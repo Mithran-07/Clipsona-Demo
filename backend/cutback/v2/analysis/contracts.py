@@ -6,7 +6,7 @@ from pydantic import Field, model_validator
 
 from ..timeline import ID, Frame, MediaRef, Positive, Stamp, Wire
 
-VERSION = "conform-analysis/1"
+VERSION = "conform-analysis/2"
 POLICY = "pool-shots-weight-rate-by-duration/1"
 MAX_FRAMES = 1800
 MAX_TOTAL = 5400
