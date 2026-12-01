@@ -14,6 +14,8 @@ from typing import Annotated, Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
+from music_alignment import alignment
+
 FPS = 30
 MAX_FRAMES = 900
 ROLE_FOLDER = {"reference": "references", "original": "originals", "music": "music"}
@@ -158,7 +160,7 @@ def inspect_assets(root, manifest):
     return records
 
 
-def measure_timeline(manifest, bundle, doc):
+def measure_timeline(manifest, bundle, doc, truth=None):
     if (doc["workspace_id"], doc["project_id"]) != (bundle["workspace_id"], bundle["project_id"]):
         raise ValueError("timeline and analysis belong to different projects")
     names = {PurePosixPath(a.path).name: a for a in manifest.assets}
@@ -219,14 +221,12 @@ def measure_timeline(manifest, bundle, doc):
             )
     unique_supply = sum({s["original_sha256"]: s["metadata"]["frame_count"] for s in sources.values()}.values())
     music, evidence = doc.get("music"), bundle.get("music")
-    aligned = None
-    if music and not music["mute"] and evidence and music["asset_id"] == evidence["asset_id"]:
-        pulses = (
-            {f - music["src_in"] for f in evidence["beat_frames"]} if evidence["timing_origin"] == "detected" else set()
-        )
-        if pulses:
-            cuts = [s["end"] for s in doc["sequence"][:-1]]
-            aligned = {"aligned_cuts": sum(any(abs(f - cut) <= 2 for f in pulses) for cut in cuts), "cuts": len(cuts)}
+    timing = alignment([s["end"] for s in doc["sequence"][:-1]], end, music, evidence, truth)
+    aligned = (
+        None
+        if timing["near_detected"] is None
+        else {"aligned_cuts": timing["near_detected"], "cuts": timing["active_cuts"]}
+    )
     captions = [
         {"start": c["start"], "end": c["end"], "within_duration": 0 <= c["start"] < c["end"] <= end}
         for c in doc["captions"]
@@ -259,6 +259,7 @@ def measure_timeline(manifest, bundle, doc):
         if manifest.music.include
         else not music,
         "beat_alignment_within_two_frames": aligned,
+        "music_alignment": timing,
         "caption_intervals": captions,
     }
 
@@ -345,6 +346,7 @@ def main():
     measure = subs.add_parser("measure")
     for name in ("manifest", "bundle", "timeline", "mp4"):
         measure.add_argument(name, type=Path)
+    measure.add_argument("--truth", type=Path, help="JSON array of independently labeled music source frames")
     difference = subs.add_parser("compare")
     difference.add_argument("before", type=Path)
     difference.add_argument("after", type=Path)
@@ -363,7 +365,12 @@ def main():
                 "assets": inspect_assets(path.parent, manifest),
             }
             if args.mode == "measure":
-                result["timeline"] = t = measure_timeline(manifest, read_json(args.bundle), read_json(args.timeline))
+                result["timeline"] = t = measure_timeline(
+                    manifest,
+                    read_json(args.bundle),
+                    read_json(args.timeline),
+                    read_json(args.truth) if args.truth else None,
+                )
                 result["export"] = measure_export(
                     args.mp4.resolve(strict=True), t["timeline_frames"], manifest.target_frames
                 )

@@ -151,15 +151,14 @@ def rhythm(sound, duration):
     envelope = np.sqrt(power[: n * HOP].reshape(n, HOP).mean(axis=1)) if n else np.array([])
     flux = np.maximum(0, np.diff(envelope, prepend=0)) if n else np.array([])
     strength = float(flux.max(initial=0))
-    peaks, _ = find_peaks(np.r_[0, flux, 0], height=max(0.012, 0.18 * strength), distance=12)
+    # Estimate typical frame-to-frame variation. The robust floor rejects
+    # stationary noise while allowing quiet events after a loud accent.
+    center = float(np.median(flux)) if n else 0.0
+    variation = float(np.median(abs(np.diff(envelope)))) if n > 1 else 0.0
+    threshold = max(0.0003, center + 6 * variation, 0.015 * strength)
+    peaks, _ = find_peaks(np.r_[0, flux, 0], height=threshold, prominence=threshold, distance=12)
     peaks = peaks - 1
-    # librosa time conversion on the observed onset samples, with no grid fitting.
-    if len(peaks):
-        from librosa import samples_to_time
-
-        times = samples_to_time(peaks * HOP, sr=RATE)
-    else:
-        times = np.array([])
+    times = peaks * (HOP / RATE)
     gaps = np.diff(times)
     steady = (
         len(times) >= 4
@@ -179,7 +178,7 @@ def rhythm(sound, duration):
         onset_frames=[project_frame(t) for t in times],
         beat_seconds=detected,
         beat_frames=[project_frame(t) for t in detected],
-        tempo_bpm=60 / float(np.median(gaps)) if steady else None,
+        tempo_bpm=60 * (len(times) - 1) / float(times[-1] - times[0]) if steady else None,
         timing_origin="detected" if steady else "unknown",
         warnings=[] if steady else ["Insufficient evidence of a steady pulse"],
     )

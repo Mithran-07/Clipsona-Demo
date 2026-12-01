@@ -64,7 +64,7 @@ export function FirstCut({bundle,job,session,onOpen}:{bundle:AnalysisBundle;job:
     {draft&&<><h3>Review first cut</h3><p>{draft.planner} planner · {draft.decisions.length} shots · {draft.actual_frames} of {draft.preferences.duration_frames} requested frames</p>
       <p>{bundle.profile.references.filter(r=>!draft.preferences.reference_id||r.metadata.id===draft.preferences.reference_id).map(r=>r.metadata.label).join(" + ")} · median hold {median} frames</p>
       <p>{draft.preferences.preferred_hold_frames ? `Preferred hold: ${draft.preferences.preferred_hold_frames} frames` : "Reference holds"} · {draft.decisions.reduce((n,d)=>n+1+Number(d.audio.mute)+Number(d.audio.gain_milli!==1000),Number(!!draft.caption)+Number(!!draft.music))} of 64 commands · {draft.available_frames-draft.actual_frames} unused unique frames</p>
-      {draft.aligned_cuts!==null&&<p>{draft.aligned_cuts} of {draft.decisions.length-1} cuts within two frames of a detected pulse.</p>}
+      {draft.aligned_cuts!==null&&<p>{draft.aligned_cuts} of {draft.decisions.slice(0,-1).filter(s=>bundle.music && draft.music && s.end+draft.music.src_in < bundle.music.duration_seconds*30).length} active-music cuts within two frames of a detected pulse.</p>}
       {draft.caption&&<p>Opening caption “{draft.caption.text}” · frames [{draft.caption.start}, {draft.caption.end})</p>}
       {draft.warnings.concat(draft.unsupported).map(v=><p key={v}>{v}</p>)}
       <button onClick={approve} disabled={busy}>Approve first cut</button><button onClick={discard} disabled={busy}>Reject first cut</button>

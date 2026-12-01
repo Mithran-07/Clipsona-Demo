@@ -408,3 +408,47 @@ def test_empty_snapshot_is_rejected(fixture):
     _, media, scope, _ = fixture
     with pytest.raises(projects.Problem, match="EMPTY_TIMELINE"):
         rendering.compile_manifest(media, scope, 1, "empty-job")
+
+
+def test_short_source_audio_and_abrupt_join(fixture):
+    export, service, scope, refs = fixture
+    path = service.database.parent / "partial-audio.mov"
+    # Forty picture frames. PCM stops after frame 18. Two 300 Hz sections
+    # have opposite phase and ten whole cycles per video frame.
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=blue:s=96x64:r=30:d=1.333334",
+            "-f",
+            "lavfi",
+            "-i",
+            r"aevalsrc=0.6*cos(2*PI*300*t)*if(lt(t\,0.3)\,1\,-1):s=48000:d=0.6",
+            "-c:v",
+            "libx264",
+            "-c:a",
+            "pcm_s16le",
+            str(path),
+        ],
+        check=True,
+    )
+    with path.open("rb") as stream:
+        refs["partial"] = service.ingest(scope, stream, path.name, "video", rights_confirmed=True).model_dump()
+    output = export([vid("partial", 1, 7), vid("partial", 11, 26)])
+    stream = pcm(output)
+    assert probe(output)[0]["nb_read_frames"] == "21"
+    assert 21 * SPF <= len(stream) < 21 * SPF + 1024
+    join = 6 * SPF
+    assert stream[join - 4 : join].mean() > 0.15 and stream[join : join + 4].mean() < -0.15
+    assert rms(stream[8 * SPF : 12 * SPF]) > 0.15 and rms(stream[16 * SPF : 20 * SPF]) < 0.0003
+    print(
+        "Phase join sample step, decoded peak, samples >=1, padded RMS:",
+        abs(stream[join] - stream[join - 1]),
+        max(abs(stream)),
+        sum(abs(stream) >= 1),
+        rms(stream[16 * SPF : 20 * SPF]),
+    )

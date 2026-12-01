@@ -124,7 +124,7 @@ def analyze(database, scope, inputs, expected_key, stage, *, provider=None):
                     "rms": rhythm.rms,
                     "duration_seconds": seconds,
                 },
-                {"sample_rate": measure.RATE, "hop_samples": measure.HOP},
+                {"sample_rate": measure.RATE, "hop_samples": measure.HOP, "method": "adaptive-rms-periodicity/1"},
                 "Onset peaks are proxies for a musical pulse",
             )
         if role == "music":

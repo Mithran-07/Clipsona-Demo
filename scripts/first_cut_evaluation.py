@@ -8,8 +8,10 @@ from statistics import mean, median
 
 import numpy as np
 
+from music_alignment import alignment
 
-def metrics(bundle, draft):
+
+def metrics(bundle, draft, truth=None):
     sources = {s["metadata"]["id"]: s for s in bundle["sources"]}
     eligible = {(c["asset_id"], c["id"]): c for s in sources.values() for c in s["candidates"]}
     evidence = {e["id"] for e in bundle["evidence"]}
@@ -38,11 +40,7 @@ def metrics(bundle, draft):
         if ref is None or r["metadata"]["id"] == ref
         for n in r["pacing"]["durations"]
     ]
-    m = bundle["music"]
-    pulses = []
-    if draft["music"] and m and m["timing_origin"] == "detected":
-        offset = draft["music"]["src_in"]
-        pulses = [frame - offset for frame in m["beat_frames"] if frame >= offset]
+    timing = alignment([s["end"] for s in draft["decisions"][:-1]], cursor, draft["music"], bundle["music"], truth)
     used = {s["asset_id"] for s in draft["decisions"]}
     supply = sum({s["original_sha256"]: s["metadata"]["frame_count"] for s in sources.values()}.values())
     result = dict(
@@ -59,16 +57,13 @@ def metrics(bundle, draft):
         mean_frames=mean(lengths),
         median_distance=abs(median(lengths) - median(target)),
         evidence_complete=linked / len(lengths),
-        aligned_cuts=sum(
-            any(abs(s["end"] - p) <= 2 for p in pulses)
-            for s in draft["decisions"][:-1]
-            if s["end"] + draft["music"]["src_in"] < m["duration_seconds"] * 30
-        )
-        if pulses
-        else None,
+        music_alignment=timing,
+        aligned_cuts=timing["near_detected"],
     )
     assert valid == linked == len(lengths) and not duplicates and not result["reference_frames_used"]
-    assert cursor == draft["actual_frames"] <= 900 and result["aligned_cuts"] == draft["aligned_cuts"]
+    assert cursor == draft["actual_frames"] <= 900
+    if draft.get("pipeline") == "conform-analysis/3":
+        assert result["aligned_cuts"] == draft["aligned_cuts"]
     return result
 
 
@@ -136,6 +131,13 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["metrics", "decode"])
     parser.add_argument("first", type=Path)
     parser.add_argument("second", type=Path)
+    parser.add_argument("--truth", type=Path, help="JSON array of independently labeled music source frames")
     a = parser.parse_args()
     arg = json.loads(a.second.read_text())
-    print(json.dumps(metrics(json.loads(a.first.read_text()), arg) if a.mode == "metrics" else decoded(a.first, arg)))
+    print(
+        json.dumps(
+            metrics(json.loads(a.first.read_text()), arg, json.loads(a.truth.read_text()) if a.truth else None)
+            if a.mode == "metrics"
+            else decoded(a.first, arg)
+        )
+    )

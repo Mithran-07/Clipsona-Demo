@@ -70,6 +70,16 @@ async function qualify({page,button,field,upload,read,save,snap,evidence,py,pyth
     await page.getByText(/Preferred hold: 40 frames/).waitFor();
     write("balanced-review",reviewed);
   }
+  if(process.argv.includes("--audio-aware")){
+    await field("Prefer longer holds").check();
+    await field("Preferred hold (frames)").fill("27");
+    await propose("rapid");
+    // The authored 240 Hz bursts start at 0.25 s, then every half second.
+    // A 27-frame cadence can reach every second burst during the four-second bed.
+    assert.deepEqual(reviewed.decisions.filter(s=>s.end<120).map(s=>s.end),[23,53,83,113]);
+    await page.getByText("4 of 4 active-music cuts within two frames of a detected pulse.").waitFor();
+    write("audio-aware-review",reviewed);
+  }
   const publishing=page.waitForResponse(r=>r.url().endsWith("/approve")&&r.request().method()==="POST");
   const approvalStart=performance.now();
   await button("Approve first cut").click();const pub=await publishing;assert.equal(pub.status(),200,await pub.text());

@@ -37,7 +37,7 @@ def music_for(bundle, p):
         raise Problem(422, "MUSIC_OR_OFFSET_UNAVAILABLE")
     pulses = (
         [f - p.music_offset for f in m.beat_frames if p.music_offset <= f < ceil(m.duration_seconds * 30)]
-        if m.timing_origin == "detected"
+        if m.timing_origin == "detected" and p.music_gain
         else []
     )
     return Music(asset_id=m.asset_id, src_in=p.music_offset, gain_milli=p.music_gain, mute=False), pulses
@@ -131,7 +131,9 @@ def plan(bundle, request, proposal_id, provider=None):
                 reason = "invalid candidate, range, evidence or creator preference"
             warnings.append(f"Optional fixture intent rejected ({reason}). Used deterministic ranking.")
     music, pulses = music_for(bundle, p)
-    if music and p.align_pulses and not pulses:
+    if music and p.align_pulses and not music.gain_milli:
+        warnings.append("Music gain is zero. Used reference pacing.")
+    elif music and p.align_pulses and not pulses:
         warnings.append("No reliable pulses after the music offset. Used reference pacing.")
     if any(s.transcript and s.transcript.origin == "mocked" for s in sources):
         warnings.append("Fixture transcripts excluded from cut and caption decisions.")
@@ -168,7 +170,7 @@ def plan(bundle, request, proposal_id, provider=None):
     factor = {"reference": 1, "faster": 0.75, "slower": 1.5}[p.pace]
     budget = 64 - int(bool(music)) - int(bool(p.caption))
 
-    def schedule(pool, hold, reserved=False):
+    def schedule(pool, hold, reserved=False, wider=False):
         remaining = budget
         pos = 0
         used = {}
@@ -204,9 +206,18 @@ def plan(bundle, request, proposal_id, provider=None):
             cap = min(end - start, goal - pos)
             # A split inside the sole remaining continuous shot would create an invisible cut.
             length = min(desired, cap) if len(pool) > 1 else cap
+            nominal = length
+            # Longer holds can tolerate up to four frames of displacement.
+            radius = max(2, min(4, desired // 6)) if wider else 2
             if len(pool) > 1 and p.align_pulses and pulses and pos + length < goal:
                 beat = min(
-                    (b for b in pulses if pos < b <= pos + cap and abs(b - (pos + length)) <= 2),
+                    (
+                        b
+                        for b in pulses
+                        if pos < b <= pos + cap
+                        and abs(b - (pos + length)) <= radius
+                        and (not wider or b == pos + length or goal - b > 2)
+                    ),
                     default=None,
                     key=lambda b: (abs(b - (pos + length)), b),
                 )
@@ -228,6 +239,8 @@ def plan(bundle, request, proposal_id, provider=None):
                 f"Planned hold {desired} frames. Selected {length} available frames "
                 f"with measured motion {c.visual.motion_mad:.1f} and brightness {c.visual.brightness_mean:.1f}."
             )
+            if length != nominal and pos + length in pulses and p.align_pulses:
+                reason += f" Moved the cut by {length - nominal:+d} frames to a detected pulse."
             if c.id in hints:
                 suggestion = hints[c.id][1]
                 reason += f" Fixture intent: {suggestion.explanation}."
@@ -255,6 +268,18 @@ def plan(bundle, request, proposal_id, provider=None):
 
     preferred = p.preferred_hold_frames or 0
     decisions, pos = schedule(pool, preferred)
+    if p.align_pulses and pulses and max(preferred, round(max(durations) * factor)) >= 18:
+        alternative, coverage = schedule(pool, preferred, wider=True)
+
+        def pulse_matches(shots):
+            return sum(
+                any(abs(d.end - beat) <= 2 for beat in pulses if beat < shots[-1].end)
+                for d in shots[:-1]
+                if d.end + music.src_in < bundle.music.duration_seconds * 30
+            )
+
+        if coverage == goal and pulse_matches(alternative) > pulse_matches(decisions):
+            decisions, pos = alternative, coverage
     if pos < goal:
         high_cost = max(shot_cost(item[0], p) for item in pool)
         hold = max(preferred, ceil(goal / (budget // high_cost)))
@@ -276,6 +301,28 @@ def plan(bundle, request, proposal_id, provider=None):
         warnings.append(
             "Command capacity limits this draft: each eligible interval needs its own clip command and requested audio operations."
         )
+    if music:
+        active = min(pos, ceil(bundle.music.duration_seconds * 30) - music.src_in) if music.gain_milli else 0
+        warnings.append(
+            f"Music offset {music.src_in} frames. Audible bed covers {active} frames. "
+            f"Pulse evidence: {bundle.music.timing_origin}."
+        )
+    intervals = {s.metadata.id: s.audio_activity for s in sources}
+
+    def active_edge(shot, frame):
+        return (
+            not shot.audio.mute
+            and shot.audio.gain_milli > 0
+            and any(span.src_in <= frame < span.src_out for span in intervals[shot.asset_id])
+        )
+
+    active_joins = sum(
+        active_edge(left, left.src_out - 1) and active_edge(right, right.src_in)
+        for left, right in zip(decisions, decisions[1:], strict=False)
+        if left.asset_id != right.asset_id or left.src_out != right.src_in
+    )
+    if active_joins:
+        warnings.append(f"Review {active_joins} audio joins with measured source activity on both sides.")
     if music and pos + music.src_in > ceil(bundle.music.duration_seconds * 30):
         warnings.append("Music ends before the last frame. The remaining bed is silent.")
     if any(d.end - d.start != max(1, round(durations[i % len(durations)] * factor)) for i, d in enumerate(decisions)):
@@ -322,11 +369,11 @@ def plan(bundle, request, proposal_id, provider=None):
         warnings=warnings,
         unsupported=unsupported,
         aligned_cuts=sum(
-            any(abs(d.end - b) <= 2 for b in pulses)
+            any(abs(d.end - b) <= 2 for b in pulses if b < pos)
             for d in decisions[:-1]
             if d.end + music.src_in < ceil(bundle.music.duration_seconds * 30)
         )
-        if pulses
+        if any(b < pos for b in pulses)
         else None,
     )
 
