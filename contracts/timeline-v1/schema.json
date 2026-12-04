@@ -1,0 +1,517 @@
+{
+  "$defs": {
+    "Audio": {
+      "additionalProperties": false,
+      "properties": {
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        },
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mute",
+        "gain_milli"
+      ],
+      "title": "Audio",
+      "type": "object"
+    },
+    "Canvas": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "maximum": 1280,
+          "minimum": 1280,
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "maximum": 720,
+          "minimum": 720,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Canvas",
+      "type": "object"
+    },
+    "Caption": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "font_id": {
+          "const": "demo-bold",
+          "title": "Font Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "manual",
+            "gemini",
+            "mock",
+            "heuristic",
+            "deterministic"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "size_px": {
+          "maximum": 100,
+          "minimum": 12,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "start",
+        "end",
+        "x",
+        "y",
+        "font_id",
+        "size_px",
+        "origin"
+      ],
+      "title": "Caption",
+      "type": "object"
+    },
+    "MediaRef": {
+      "additionalProperties": false,
+      "properties": {
+        "frame_count": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "has_audio": {
+          "title": "Has Audio",
+          "type": "boolean"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Height"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "video",
+            "music"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "registry_version": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Registry Version",
+          "type": "integer"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Width"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "registry_version",
+        "frame_count",
+        "has_audio",
+        "width",
+        "height"
+      ],
+      "title": "MediaRef",
+      "type": "object"
+    },
+    "Music": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        },
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mute",
+        "gain_milli",
+        "asset_id",
+        "src_in"
+      ],
+      "title": "Music",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 160,
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "modified_fields": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Modified Fields",
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "manual",
+            "gemini",
+            "mock",
+            "heuristic",
+            "deterministic"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 500,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "decision_id",
+        "evidence_ids",
+        "reason",
+        "modified_fields"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Rate": {
+      "additionalProperties": false,
+      "properties": {
+        "den": {
+          "maximum": 1,
+          "minimum": 1,
+          "title": "Den",
+          "type": "integer"
+        },
+        "num": {
+          "maximum": 30,
+          "minimum": 30,
+          "title": "Num",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Rate",
+      "type": "object"
+    },
+    "Render": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_codec": {
+          "const": "aac",
+          "title": "Audio Codec",
+          "type": "string"
+        },
+        "fit": {
+          "const": "cover",
+          "title": "Fit",
+          "type": "string"
+        },
+        "format": {
+          "const": "mp4",
+          "title": "Format",
+          "type": "string"
+        },
+        "sample_rate": {
+          "maximum": 48000,
+          "minimum": 48000,
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "video_codec": {
+          "const": "h264",
+          "title": "Video Codec",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "video_codec",
+        "audio_codec",
+        "sample_rate",
+        "fit"
+      ],
+      "title": "Render",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "audio": {
+          "$ref": "#/$defs/Audio"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "asset_id",
+        "src_in",
+        "src_out",
+        "start",
+        "end",
+        "audio",
+        "provenance"
+      ],
+      "title": "Segment",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/MediaRef"
+      },
+      "maxItems": 64,
+      "title": "Assets",
+      "type": "array"
+    },
+    "brand_profile_version_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Brand Profile Version Id"
+    },
+    "canvas": {
+      "$ref": "#/$defs/Canvas"
+    },
+    "captions": {
+      "items": {
+        "$ref": "#/$defs/Caption"
+      },
+      "maxItems": 60,
+      "title": "Captions",
+      "type": "array"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+      "title": "Created At",
+      "type": "string"
+    },
+    "fps": {
+      "$ref": "#/$defs/Rate"
+    },
+    "music": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Music"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "project_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "render": {
+      "$ref": "#/$defs/Render"
+    },
+    "revision": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "schema_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sequence": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "maxItems": 120,
+      "title": "Sequence",
+      "type": "array"
+    },
+    "updated_at": {
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z$",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "workspace_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "project_id",
+    "revision",
+    "brand_profile_version_id",
+    "fps",
+    "canvas",
+    "assets",
+    "sequence",
+    "captions",
+    "music",
+    "render",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "TimelineV1",
+  "type": "object"
+}

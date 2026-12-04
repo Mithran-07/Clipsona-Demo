@@ -1,0 +1,11 @@
+# CP4-B2 review backlog
+
+| Priority | Evidence from CP4-B1 | Next evaluation and decision gate |
+|---|---|---|
+| 1 · Obtain authorized footage and independent labels | The textured flash and intentionally inserted exposure frames have identical pixels and opposite labels. Synthetic accuracy cannot resolve intent. | Use the five CP4-A intake scenarios and their permission manifests. Label cuts, exposure events, overlaps and ambiguous windows before running candidates. Report inter-reviewer disagreements and separate false-cut and missed-cut rates. |
+| 2 · Evaluate camera motion, sustained lighting and low signal | The zoom yielded six false boundaries, sustained lighting yielded one, and the detector missed both dark and low-contrast cuts. | Compare spatially localized differences and motion-compensated or adaptive scores against the fixed baseline on blinded labels. Require preserved exact rapid cuts, improved error by class and measured bounded cost. |
+| 3 · Review near-duplicate and partial-overlap hints | A genuine shared 16-frame interior and a matching 24-frame prefix both remained independent sources. The lossy re-encode did too. | Evaluate localizable advisory matches on labeled crops, overlaps, re-encodes and similar distinct takes. Measure false advisories and frame localization error. Keep automatic exclusion gated on exact evidence. |
+| 4 · Measure decode cost on larger and variable-rate originals | The new native fingerprint costs about 46 ms on a one-second 64 × 48 source. Inputs beyond the native frame cap produce unknown. | Measure upper-range permitted media, decoder timeouts, ambiguous audio packetization and cache hit rates. Consider an authenticated project-scoped per-asset cache only after measuring reuse and specifying invalidation. |
+| 5 · Capture render diagnostics on intermittent timeouts | One intermediate instrumented repeat timed out waiting for the r9 link. The final two instrumented runs and the dedicated assistant run passed. | If it recurs, capture terminal render status and error code before harness teardown. Separate renderer, service and browser/UI outcomes before proposing a fix. |
+
+General cadence, narrative ranking, speech, framing and human preference remain in the [CP4-A backlog](CP4-B_PRELIMINARY_BACKLOG.md). This document records proposed evaluation work for review.

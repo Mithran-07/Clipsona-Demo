@@ -1,0 +1,1146 @@
+{
+  "schema_version": 1,
+  "bundle_id": "e57067bd2457910de20cf1a60477eae1e9a78e06fc52d35ad10810b4f5353bca",
+  "workspace_id": "w_demo",
+  "project_id": "f197dc3835964aa1ba6e1524edc5dc0c",
+  "inputs": {
+    "references": [
+      "acc77245b77a4264a3780e1630528f46",
+      "c5be88719b9744a4bf6af756ccb2d816",
+      "9289886722824d5ba68e9a214a95ed23"
+    ],
+    "sources": [
+      "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "8a30862fd20847d495d2d16d2510ff6e"
+    ],
+    "music": "35aa422f9f8f4c6b98e3f0d5e506083d",
+    "rights_confirmed": true,
+    "creative_brief": "",
+    "scene_threshold": 40,
+    "speech_provider": "fixture",
+    "semantic_provider": "fixture"
+  },
+  "profile": {
+    "schema_version": 1,
+    "profile_id": "aa21f84e5cfa93b6307deec9d158eb122003fc45c0f2316d002bd06ede6ba48b",
+    "workspace_id": "w_demo",
+    "project_id": "f197dc3835964aa1ba6e1524edc5dc0c",
+    "pipeline": "conform-analysis/1",
+    "aggregation_policy": "pool-shots-weight-rate-by-duration/1",
+    "created_at": "2026-11-30T12:36:08.996001Z",
+    "reference_ids": [
+      "acc77245b77a4264a3780e1630528f46",
+      "c5be88719b9744a4bf6af756ccb2d816",
+      "9289886722824d5ba68e9a214a95ed23"
+    ],
+    "reference_digests": [
+      "f8c37d6c9b3a22172c49f9fe1847b120258ba5743ae4e314011fac19dcfdddbe",
+      "eb6d5ae49da3f083e11d38225d53e6940aff733415c4f8bc9d3a777d55a6d58b",
+      "c70570f4bc4ca1f6fa4a792b45a429c73d83d750bde3e8cd97123959235f48da"
+    ],
+    "references": [
+      {
+        "metadata": {
+          "id": "acc77245b77a4264a3780e1630528f46",
+          "kind": "video",
+          "label": "rapid.mp4",
+          "registry_version": 1,
+          "frame_count": 60,
+          "has_audio": false,
+          "width": 64,
+          "height": 48
+        },
+        "master_sha256": "92ef0a872f4e2b5a55a532ca5e4e6d426b3d5a5d0bf8e89436848fcbadc8d243",
+        "duration_seconds": 2.0,
+        "boundaries": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          48,
+          54
+        ],
+        "pacing": {
+          "durations": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "shot_count": 10,
+          "mean_frames": 6.0,
+          "median_frames": 6.0,
+          "std_frames": 0.0,
+          "cuts_per_10s": 45.0
+        },
+        "visual": {
+          "motion_mad": 33.25423728813559,
+          "sharpness_laplacian_variance": 0.0,
+          "brightness_mean": 126.0,
+          "brightness_p10": 17.0,
+          "brightness_p90": 235.0
+        },
+        "rhythm": null,
+        "cuts_near_beats": null,
+        "evidence_ids": [
+          "be80b7a025d961b490d7f2b2a95ea04f8857408444e6ee7113a81e3597dd087a",
+          "468f86d07ef4ee7fd2a7576325a08f07d190cf3461238dbff007ca181a71c8fe",
+          "aac3be8aabf80e88ef79cd89d98fdcaa06b26f8e3119cd22a64d4a041ea3897a"
+        ]
+      },
+      {
+        "metadata": {
+          "id": "c5be88719b9744a4bf6af756ccb2d816",
+          "kind": "video",
+          "label": "slow.mp4",
+          "registry_version": 1,
+          "frame_count": 60,
+          "has_audio": false,
+          "width": 64,
+          "height": 48
+        },
+        "master_sha256": "abfddcf7f887c04586f59d1c7e5a6b9697f1fc4dfc1f80e79846b5942c05cc2e",
+        "duration_seconds": 2.0,
+        "boundaries": [
+          0,
+          30
+        ],
+        "pacing": {
+          "durations": [
+            30,
+            30
+          ],
+          "shot_count": 2,
+          "mean_frames": 30.0,
+          "median_frames": 30.0,
+          "std_frames": 0.0,
+          "cuts_per_10s": 5.0
+        },
+        "visual": {
+          "motion_mad": 3.694915254237288,
+          "sharpness_laplacian_variance": 0.0,
+          "brightness_mean": 126.0,
+          "brightness_p10": 17.0,
+          "brightness_p90": 235.0
+        },
+        "rhythm": null,
+        "cuts_near_beats": null,
+        "evidence_ids": [
+          "fd0af0f7ebb3a342d29f1c093ab444e6ece9855bf01c897d91449879dfdd051d",
+          "c567e856ba5fc2d9e1929998e67f4ea31e3fa6f8e18ad4fba4f4d2efb66b7286",
+          "51030d099232a2c590979f801419531391062c9996f1f584ee6d92e745b2c648"
+        ]
+      },
+      {
+        "metadata": {
+          "id": "9289886722824d5ba68e9a214a95ed23",
+          "kind": "video",
+          "label": "aligned.mov",
+          "registry_version": 1,
+          "frame_count": 60,
+          "has_audio": true,
+          "width": 64,
+          "height": 48
+        },
+        "master_sha256": "b929cb9831e2c02aabd64580fd4b4d7546dfb12cd252069742ca5d16efda5470",
+        "duration_seconds": 2.0,
+        "boundaries": [
+          0,
+          8,
+          23,
+          38,
+          53
+        ],
+        "pacing": {
+          "durations": [
+            8,
+            15,
+            15,
+            15,
+            7
+          ],
+          "shot_count": 5,
+          "mean_frames": 12.0,
+          "median_frames": 15.0,
+          "std_frames": 3.687817782917155,
+          "cuts_per_10s": 20.0
+        },
+        "visual": {
+          "motion_mad": 14.779661016949152,
+          "sharpness_laplacian_variance": 0.0,
+          "brightness_mean": 126.0,
+          "brightness_p10": 17.0,
+          "brightness_p90": 235.0
+        },
+        "rhythm": {
+          "duration_seconds": 2.0,
+          "rms": 0.03806731849908829,
+          "peak_onset_strength": 0.1958074820577167,
+          "onset_frames": [
+            8,
+            23,
+            38,
+            53
+          ],
+          "beat_seconds": [
+            0.25,
+            0.75,
+            1.25,
+            1.75
+          ],
+          "beat_frames": [
+            8,
+            23,
+            38,
+            53
+          ],
+          "tempo_bpm": 120.0,
+          "timing_origin": "detected",
+          "warnings": []
+        },
+        "cuts_near_beats": 4,
+        "evidence_ids": [
+          "015ef14bb7815e7e3a06787f35ad2a718b16877dd92c60b9af69daf6795227ba",
+          "27d8dd504d7531dffc14725de2381eb0770f56084963b8f7565470105597bd03",
+          "424d92f9e4ef2edd26ed59bd4934d1dcadbb782b3524336b52789e36a934ae86",
+          "676e4848a9a9143de826fab7bd478e93a42192a4684a942feb9aab74e19ec676"
+        ]
+      }
+    ],
+    "pacing": {
+      "durations": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        30,
+        30,
+        8,
+        15,
+        15,
+        15,
+        7
+      ],
+      "shot_count": 17,
+      "mean_frames": 10.588235294117647,
+      "median_frames": 6.0,
+      "std_frames": 7.829497944458747,
+      "cuts_per_10s": 23.333333333333332
+    },
+    "visual": {
+      "motion_mad": 17.242937853107343,
+      "sharpness_laplacian_variance": 0.0,
+      "brightness_mean": 126.0,
+      "brightness_p10": 17.0,
+      "brightness_p90": 235.0
+    },
+    "median_spread_frames": 24.0,
+    "disagreements": [
+      "Reference median shot durations differ by at least 2×"
+    ],
+    "evidence_ids": [
+      "be80b7a025d961b490d7f2b2a95ea04f8857408444e6ee7113a81e3597dd087a",
+      "468f86d07ef4ee7fd2a7576325a08f07d190cf3461238dbff007ca181a71c8fe",
+      "aac3be8aabf80e88ef79cd89d98fdcaa06b26f8e3119cd22a64d4a041ea3897a",
+      "fd0af0f7ebb3a342d29f1c093ab444e6ece9855bf01c897d91449879dfdd051d",
+      "c567e856ba5fc2d9e1929998e67f4ea31e3fa6f8e18ad4fba4f4d2efb66b7286",
+      "51030d099232a2c590979f801419531391062c9996f1f584ee6d92e745b2c648",
+      "015ef14bb7815e7e3a06787f35ad2a718b16877dd92c60b9af69daf6795227ba",
+      "27d8dd504d7531dffc14725de2381eb0770f56084963b8f7565470105597bd03",
+      "424d92f9e4ef2edd26ed59bd4934d1dcadbb782b3524336b52789e36a934ae86",
+      "676e4848a9a9143de826fab7bd478e93a42192a4684a942feb9aab74e19ec676"
+    ],
+    "quality": "All conform frames measured at 64×48. Pacing depends on detected boundaries.",
+    "unknown": [
+      "caption_style",
+      "typography",
+      "transitions",
+      "opening_hook",
+      "narrative",
+      "semantic_style",
+      "subject_framing"
+    ]
+  },
+  "sources": [
+    {
+      "duration_seconds": 0.4,
+      "schema_version": 1,
+      "metadata": {
+        "id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+        "kind": "video",
+        "label": "a.mp4",
+        "registry_version": 1,
+        "frame_count": 12,
+        "has_audio": true,
+        "width": 96,
+        "height": 64
+      },
+      "master_sha256": "884851a0bb26db00517051940797c5e27c3fca65c944f7aead804066fbad25b2",
+      "original_sha256": "50c6db40a96c15498337e872b8c8ed3b02923fabc36b5e3a0fc5d5b12c998b47",
+      "derivative_identity": "1a10e6569b0dd595cccd26c98ee968cc8bc02cd1e46c23e4ddfdbc2ecd6619c9",
+      "pipeline": "conform-analysis/1",
+      "orientation": "landscape",
+      "boundaries": [
+        0,
+        6
+      ],
+      "visual": {
+        "motion_mad": 14.339182381687516,
+        "sharpness_laplacian_variance": 746.0789184570312,
+        "brightness_mean": 64.64041137695312,
+        "brightness_p10": 42.865352630615234,
+        "brightness_p90": 86.4145736694336
+      },
+      "candidates": [
+        {
+          "src_in": 0,
+          "src_out": 6,
+          "schema_version": 1,
+          "id": "a695bb7cf547f938bb781cdaa9cdc44fa62c41675c9c1d4ae8f7ef54b67c0813",
+          "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+          "registry_version": 1,
+          "duration_frames": 6,
+          "visual": {
+            "motion_mad": 0.0,
+            "sharpness_laplacian_variance": 563.8406372070312,
+            "brightness_mean": 86.4145736694336,
+            "brightness_p10": 86.4145736694336,
+            "brightness_p90": 86.4145736694336
+          },
+          "has_audio": true,
+          "speech_segments": [
+            0
+          ],
+          "semantic": [
+            {
+              "src_in": 0,
+              "src_out": 6,
+              "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+              "capability": "description",
+              "text": "Synthetic description fixture",
+              "origin": "mocked",
+              "provider": "fixture",
+              "evidence_id": "5e89399cb23403a8db7b96f3d5011acf2e6e17cb5000f52e32804d0dc0e25d97"
+            }
+          ],
+          "evidence_ids": [
+            "b66f6a2ff27770fc5e356b91ede5e4781e721bee569dba2eaf0d7b94879fda2c",
+            "d74359cbadfa54018229915cd783cebe7ed47430ac29e09a07ab555737bfc52a",
+            "abf1341e122e0bcff1ea65f24b1133444b9800691f5b187e79c69a4db2a982ca",
+            "5e89399cb23403a8db7b96f3d5011acf2e6e17cb5000f52e32804d0dc0e25d97"
+          ],
+          "origin": "measured",
+          "quality": "downsampled_conform"
+        },
+        {
+          "src_in": 6,
+          "src_out": 12,
+          "schema_version": 1,
+          "id": "2f62d3d699d998d5df370071db384d3b7cd1adf77e504b9b9e5bd7098097827d",
+          "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+          "registry_version": 1,
+          "duration_frames": 6,
+          "visual": {
+            "motion_mad": 0.001410590298473835,
+            "sharpness_laplacian_variance": 928.3173217773438,
+            "brightness_mean": 42.86625289916992,
+            "brightness_p10": 42.865352630615234,
+            "brightness_p90": 42.86804962158203
+          },
+          "has_audio": true,
+          "speech_segments": [
+            0
+          ],
+          "semantic": [
+            {
+              "src_in": 6,
+              "src_out": 12,
+              "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+              "capability": "description",
+              "text": "Synthetic description fixture",
+              "origin": "mocked",
+              "provider": "fixture",
+              "evidence_id": "1b1176c42c5897c888b8d0685303e7c03e5a8f0c0e6db52f0a3317adb8d6ddf9"
+            }
+          ],
+          "evidence_ids": [
+            "b66f6a2ff27770fc5e356b91ede5e4781e721bee569dba2eaf0d7b94879fda2c",
+            "e17efb6ad36c88e1e73b533e545acd24f1acfd4c559cbc98d773864726eba78b",
+            "abf1341e122e0bcff1ea65f24b1133444b9800691f5b187e79c69a4db2a982ca",
+            "1b1176c42c5897c888b8d0685303e7c03e5a8f0c0e6db52f0a3317adb8d6ddf9"
+          ],
+          "origin": "measured",
+          "quality": "downsampled_conform"
+        }
+      ],
+      "audio_activity": [
+        {
+          "src_in": 0,
+          "src_out": 12
+        }
+      ],
+      "transcript": {
+        "schema_version": 1,
+        "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+        "frame_count": 12,
+        "provider": "fixture",
+        "model": null,
+        "origin": "mocked",
+        "languages": [
+          "ta-en"
+        ],
+        "segments": [
+          {
+            "src_in": 0,
+            "src_out": 12,
+            "text": "வணக்கம் Clipsona",
+            "start_ms": 0,
+            "end_ms": 400,
+            "confidence": null,
+            "language": "ta-en",
+            "speaker": null,
+            "words": null
+          }
+        ],
+        "timing_uncertainty_ms": null,
+        "unavailable": [
+          "word_timing",
+          "speaker_labels"
+        ]
+      },
+      "exact_duplicate_sources": [],
+      "evidence_ids": [
+        "b66f6a2ff27770fc5e356b91ede5e4781e721bee569dba2eaf0d7b94879fda2c",
+        "ff5cdb6c9a28364c4e7730b04fc7b9080de20365526de428b1377aa1e5be9f3d",
+        "08fdfe8047ed92a8f7bd2cf81779eb246282fcec77fe2f61f72633596b30602c",
+        "abf1341e122e0bcff1ea65f24b1133444b9800691f5b187e79c69a4db2a982ca",
+        "d74359cbadfa54018229915cd783cebe7ed47430ac29e09a07ab555737bfc52a",
+        "5e89399cb23403a8db7b96f3d5011acf2e6e17cb5000f52e32804d0dc0e25d97",
+        "e17efb6ad36c88e1e73b533e545acd24f1acfd4c559cbc98d773864726eba78b",
+        "1b1176c42c5897c888b8d0685303e7c03e5a8f0c0e6db52f0a3317adb8d6ddf9"
+      ],
+      "unavailable": [
+        "recognized_speech",
+        "inferred_semantics",
+        "narrative_role",
+        "b_roll",
+        "repeated_take",
+        "near_duplicate"
+      ],
+      "warnings": []
+    },
+    {
+      "duration_seconds": 0.2,
+      "schema_version": 1,
+      "metadata": {
+        "id": "8a30862fd20847d495d2d16d2510ff6e",
+        "kind": "video",
+        "label": "short.mp4",
+        "registry_version": 1,
+        "frame_count": 6,
+        "has_audio": false,
+        "width": 960,
+        "height": 540
+      },
+      "master_sha256": "023ec2a003b6eed5016c25b051c94474e695d0cabfa39f9df5552643cf25e91f",
+      "original_sha256": "dc4381ae214f11929acad33675533701a7868332f155515a45052a54db9b67e2",
+      "derivative_identity": "61609a4320ccf83aa4ad675eb90362a4e3ef9b1480b9fcd303d0e3276014000a",
+      "pipeline": "conform-analysis/1",
+      "orientation": "landscape",
+      "boundaries": [
+        0
+      ],
+      "visual": {
+        "motion_mad": 0.0,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 149.09800720214844,
+        "brightness_p10": 149.09800720214844,
+        "brightness_p90": 149.09800720214844
+      },
+      "candidates": [
+        {
+          "src_in": 0,
+          "src_out": 6,
+          "schema_version": 1,
+          "id": "175e9691cf817e45818004cba59f8cedc21e1fe2acf89fd362333dd653890cd8",
+          "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+          "registry_version": 1,
+          "duration_frames": 6,
+          "visual": {
+            "motion_mad": 0.0,
+            "sharpness_laplacian_variance": 0.0,
+            "brightness_mean": 149.09800720214844,
+            "brightness_p10": 149.09800720214844,
+            "brightness_p90": 149.09800720214844
+          },
+          "has_audio": false,
+          "speech_segments": [],
+          "semantic": [
+            {
+              "src_in": 0,
+              "src_out": 6,
+              "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+              "capability": "description",
+              "text": "Synthetic description fixture",
+              "origin": "mocked",
+              "provider": "fixture",
+              "evidence_id": "1f7dc861b248568bf131e0fc61e49addcec20f6bd15171de18b2c6d5ad187cb2"
+            }
+          ],
+          "evidence_ids": [
+            "0aa97fa011ac419b0a3e500e0c9cbc1e5c0fe3825be957fef2f3b7e84e55b913",
+            "a8e8edbc99fef9dd145778ef376cef4b269595b38bbef4fc304c9e3e81e01133",
+            "1f7dc861b248568bf131e0fc61e49addcec20f6bd15171de18b2c6d5ad187cb2"
+          ],
+          "origin": "measured",
+          "quality": "downsampled_conform"
+        }
+      ],
+      "audio_activity": [],
+      "transcript": null,
+      "exact_duplicate_sources": [],
+      "evidence_ids": [
+        "0aa97fa011ac419b0a3e500e0c9cbc1e5c0fe3825be957fef2f3b7e84e55b913",
+        "8d3738d35e80dcd643a3fd34534bce579d6bf245febbe17851f9590468c24f0b",
+        "5f4670d15c098ca5edee24264b6745ae7a89dd41f96c6188880fd816f711152f",
+        "a8e8edbc99fef9dd145778ef376cef4b269595b38bbef4fc304c9e3e81e01133",
+        "1f7dc861b248568bf131e0fc61e49addcec20f6bd15171de18b2c6d5ad187cb2"
+      ],
+      "unavailable": [
+        "recognized_speech",
+        "inferred_semantics",
+        "narrative_role",
+        "b_roll",
+        "repeated_take",
+        "near_duplicate"
+      ],
+      "warnings": []
+    }
+  ],
+  "music": {
+    "duration_seconds": 4.0,
+    "rms": 0.03808606043457985,
+    "peak_onset_strength": 0.19582938479288714,
+    "onset_frames": [
+      8,
+      23,
+      38,
+      53,
+      68,
+      83,
+      98,
+      113
+    ],
+    "beat_seconds": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75,
+      3.25,
+      3.75
+    ],
+    "beat_frames": [
+      8,
+      23,
+      38,
+      53,
+      68,
+      83,
+      98,
+      113
+    ],
+    "tempo_bpm": 120.0,
+    "timing_origin": "detected",
+    "warnings": [],
+    "asset_id": "35aa422f9f8f4c6b98e3f0d5e506083d",
+    "master_sha256": "c19d1c229d847efd6ea29bdc8d34fb8bb16e24b3c209a9b7203417785759db73",
+    "evidence_ids": [
+      "008b19cce1722a4eea7dfe9fab43ebd04728c646a77239f2ecc29266e6191cb0"
+    ]
+  },
+  "evidence": [
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "be80b7a025d961b490d7f2b2a95ea04f8857408444e6ee7113a81e3597dd087a",
+      "asset_id": "acc77245b77a4264a3780e1630528f46",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "scene_partition",
+      "origin": "heuristic",
+      "configuration": {
+        "threshold_rgb_mad": 40,
+        "width": 64,
+        "height": 48
+      },
+      "values": {
+        "starts": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          48,
+          54
+        ]
+      },
+      "warning": "Large frame differences can include flashes or motion"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "468f86d07ef4ee7fd2a7576325a08f07d190cf3461238dbff007ca181a71c8fe",
+      "asset_id": "acc77245b77a4264a3780e1630528f46",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "all conform frames at 64x48"
+      },
+      "values": {
+        "motion_mad": 33.25423728813559,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 126.0,
+        "brightness_p10": 17.0,
+        "brightness_p90": 235.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "aac3be8aabf80e88ef79cd89d98fdcaa06b26f8e3119cd22a64d4a041ea3897a",
+      "asset_id": "acc77245b77a4264a3780e1630528f46",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "pacing",
+      "origin": "measured",
+      "configuration": {
+        "beat_tolerance_frames": 2
+      },
+      "values": {
+        "shot_lengths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "cuts_per_10s": 45.0,
+        "cuts_near_beats": "unknown"
+      },
+      "warning": "Statistics conditional on detected shot boundaries"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "fd0af0f7ebb3a342d29f1c093ab444e6ece9855bf01c897d91449879dfdd051d",
+      "asset_id": "c5be88719b9744a4bf6af756ccb2d816",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "scene_partition",
+      "origin": "heuristic",
+      "configuration": {
+        "threshold_rgb_mad": 40,
+        "width": 64,
+        "height": 48
+      },
+      "values": {
+        "starts": [
+          0,
+          30
+        ]
+      },
+      "warning": "Large frame differences can include flashes or motion"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "c567e856ba5fc2d9e1929998e67f4ea31e3fa6f8e18ad4fba4f4d2efb66b7286",
+      "asset_id": "c5be88719b9744a4bf6af756ccb2d816",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "all conform frames at 64x48"
+      },
+      "values": {
+        "motion_mad": 3.694915254237288,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 126.0,
+        "brightness_p10": 17.0,
+        "brightness_p90": 235.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "51030d099232a2c590979f801419531391062c9996f1f584ee6d92e745b2c648",
+      "asset_id": "c5be88719b9744a4bf6af756ccb2d816",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "pacing",
+      "origin": "measured",
+      "configuration": {
+        "beat_tolerance_frames": 2
+      },
+      "values": {
+        "shot_lengths": [
+          30,
+          30
+        ],
+        "cuts_per_10s": 5.0,
+        "cuts_near_beats": "unknown"
+      },
+      "warning": "Statistics conditional on detected shot boundaries"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "015ef14bb7815e7e3a06787f35ad2a718b16877dd92c60b9af69daf6795227ba",
+      "asset_id": "9289886722824d5ba68e9a214a95ed23",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "pulse",
+      "origin": "heuristic",
+      "configuration": {
+        "sample_rate": 12000,
+        "hop_samples": 120
+      },
+      "values": {
+        "beat_frames": [
+          8,
+          23,
+          38,
+          53
+        ],
+        "onset_frames": [
+          8,
+          23,
+          38,
+          53
+        ],
+        "estimated_bpm": 120.0,
+        "rms": 0.03806731849908829,
+        "duration_seconds": 2.0
+      },
+      "warning": "Onset peaks are proxies for a musical pulse"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "27d8dd504d7531dffc14725de2381eb0770f56084963b8f7565470105597bd03",
+      "asset_id": "9289886722824d5ba68e9a214a95ed23",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "scene_partition",
+      "origin": "heuristic",
+      "configuration": {
+        "threshold_rgb_mad": 40,
+        "width": 64,
+        "height": 48
+      },
+      "values": {
+        "starts": [
+          0,
+          8,
+          23,
+          38,
+          53
+        ]
+      },
+      "warning": "Large frame differences can include flashes or motion"
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "424d92f9e4ef2edd26ed59bd4934d1dcadbb782b3524336b52789e36a934ae86",
+      "asset_id": "9289886722824d5ba68e9a214a95ed23",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "all conform frames at 64x48"
+      },
+      "values": {
+        "motion_mad": 14.779661016949152,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 126.0,
+        "brightness_p10": 17.0,
+        "brightness_p90": 235.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 60,
+      "id": "676e4848a9a9143de826fab7bd478e93a42192a4684a942feb9aab74e19ec676",
+      "asset_id": "9289886722824d5ba68e9a214a95ed23",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "pacing",
+      "origin": "measured",
+      "configuration": {
+        "beat_tolerance_frames": 2
+      },
+      "values": {
+        "shot_lengths": [
+          8,
+          15,
+          15,
+          15,
+          7
+        ],
+        "cuts_per_10s": 20.0,
+        "cuts_near_beats": 4.0
+      },
+      "warning": "Statistics conditional on detected shot boundaries"
+    },
+    {
+      "src_in": 0,
+      "src_out": 12,
+      "id": "b66f6a2ff27770fc5e356b91ede5e4781e721bee569dba2eaf0d7b94879fda2c",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "scene_partition",
+      "origin": "heuristic",
+      "configuration": {
+        "threshold_rgb_mad": 40,
+        "width": 64,
+        "height": 48
+      },
+      "values": {
+        "starts": [
+          0,
+          6
+        ]
+      },
+      "warning": "Large frame differences can include flashes or motion"
+    },
+    {
+      "src_in": 0,
+      "src_out": 12,
+      "id": "ff5cdb6c9a28364c4e7730b04fc7b9080de20365526de428b1377aa1e5be9f3d",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "all conform frames at 64x48"
+      },
+      "values": {
+        "motion_mad": 14.339182381687516,
+        "sharpness_laplacian_variance": 746.0789184570312,
+        "brightness_mean": 64.64041137695312,
+        "brightness_p10": 42.865352630615234,
+        "brightness_p90": 86.4145736694336
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 12,
+      "id": "08fdfe8047ed92a8f7bd2cf81779eb246282fcec77fe2f61f72633596b30602c",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "audio_activity",
+      "origin": "measured",
+      "configuration": {
+        "min_frame_rms": 0.01,
+        "sample_rate": 12000
+      },
+      "values": {
+        "starts": [
+          0
+        ],
+        "ends": [
+          12
+        ],
+        "audio_present": 1.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 12,
+      "id": "abf1341e122e0bcff1ea65f24b1133444b9800691f5b187e79c69a4db2a982ca",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "transcript",
+      "origin": "mocked",
+      "configuration": {
+        "provider": "fixture",
+        "timing": "synthetic ms"
+      },
+      "values": {
+        "segments": 1.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "d74359cbadfa54018229915cd783cebe7ed47430ac29e09a07ab555737bfc52a",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "shot_visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "64x48",
+        "motion": "within interval"
+      },
+      "values": {
+        "motion_mad": 0.0,
+        "sharpness_laplacian_variance": 563.8406372070312,
+        "brightness_mean": 86.4145736694336,
+        "brightness_p10": 86.4145736694336,
+        "brightness_p90": 86.4145736694336
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "5e89399cb23403a8db7b96f3d5011acf2e6e17cb5000f52e32804d0dc0e25d97",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "semantic",
+      "origin": "mocked",
+      "configuration": {
+        "provider": "fixture",
+        "capability": "description"
+      },
+      "values": {
+        "text": "Synthetic description fixture"
+      },
+      "warning": null
+    },
+    {
+      "src_in": 6,
+      "src_out": 12,
+      "id": "e17efb6ad36c88e1e73b533e545acd24f1acfd4c559cbc98d773864726eba78b",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "shot_visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "64x48",
+        "motion": "within interval"
+      },
+      "values": {
+        "motion_mad": 0.001410590298473835,
+        "sharpness_laplacian_variance": 928.3173217773438,
+        "brightness_mean": 42.86625289916992,
+        "brightness_p10": 42.865352630615234,
+        "brightness_p90": 42.86804962158203
+      },
+      "warning": null
+    },
+    {
+      "src_in": 6,
+      "src_out": 12,
+      "id": "1b1176c42c5897c888b8d0685303e7c03e5a8f0c0e6db52f0a3317adb8d6ddf9",
+      "asset_id": "36d6fea4e5fa4ffea6245cba3b2eccc2",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "semantic",
+      "origin": "mocked",
+      "configuration": {
+        "provider": "fixture",
+        "capability": "description"
+      },
+      "values": {
+        "text": "Synthetic description fixture"
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "0aa97fa011ac419b0a3e500e0c9cbc1e5c0fe3825be957fef2f3b7e84e55b913",
+      "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "scene_partition",
+      "origin": "heuristic",
+      "configuration": {
+        "threshold_rgb_mad": 40,
+        "width": 64,
+        "height": 48
+      },
+      "values": {
+        "starts": [
+          0
+        ]
+      },
+      "warning": "Large frame differences can include flashes or motion"
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "8d3738d35e80dcd643a3fd34534bce579d6bf245febbe17851f9590468c24f0b",
+      "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "all conform frames at 64x48"
+      },
+      "values": {
+        "motion_mad": 0.0,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 149.09800720214844,
+        "brightness_p10": 149.09800720214844,
+        "brightness_p90": 149.09800720214844
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "5f4670d15c098ca5edee24264b6745ae7a89dd41f96c6188880fd816f711152f",
+      "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "audio_activity",
+      "origin": "measured",
+      "configuration": {
+        "min_frame_rms": 0.01,
+        "sample_rate": 12000
+      },
+      "values": {
+        "starts": [],
+        "ends": [],
+        "audio_present": 0.0
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "a8e8edbc99fef9dd145778ef376cef4b269595b38bbef4fc304c9e3e81e01133",
+      "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "shot_visual",
+      "origin": "measured",
+      "configuration": {
+        "sampling": "64x48",
+        "motion": "within interval"
+      },
+      "values": {
+        "motion_mad": 0.0,
+        "sharpness_laplacian_variance": 0.0,
+        "brightness_mean": 149.09800720214844,
+        "brightness_p10": 149.09800720214844,
+        "brightness_p90": 149.09800720214844
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 6,
+      "id": "1f7dc861b248568bf131e0fc61e49addcec20f6bd15171de18b2c6d5ad187cb2",
+      "asset_id": "8a30862fd20847d495d2d16d2510ff6e",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "semantic",
+      "origin": "mocked",
+      "configuration": {
+        "provider": "fixture",
+        "capability": "description"
+      },
+      "values": {
+        "text": "Synthetic description fixture"
+      },
+      "warning": null
+    },
+    {
+      "src_in": 0,
+      "src_out": 120,
+      "id": "008b19cce1722a4eea7dfe9fab43ebd04728c646a77239f2ecc29266e6191cb0",
+      "asset_id": "35aa422f9f8f4c6b98e3f0d5e506083d",
+      "analyzer": "conform_features",
+      "version": "conform-analysis/1",
+      "observation": "pulse",
+      "origin": "heuristic",
+      "configuration": {
+        "sample_rate": 12000,
+        "hop_samples": 120
+      },
+      "values": {
+        "beat_frames": [
+          8,
+          23,
+          38,
+          53,
+          68,
+          83,
+          98,
+          113
+        ],
+        "onset_frames": [
+          8,
+          23,
+          38,
+          53,
+          68,
+          83,
+          98,
+          113
+        ],
+        "estimated_bpm": 120.0,
+        "rms": 0.03808606043457985,
+        "duration_seconds": 4.0
+      },
+      "warning": "Onset peaks are proxies for a musical pulse"
+    }
+  ],
+  "warnings": [
+    "Reference median shot durations differ by at least 2×"
+  ],
+  "limits": {
+    "max_frames_per_asset": 1800,
+    "max_total_frames": 5400,
+    "max_references": 3,
+    "max_sources": 8
+  }
+}

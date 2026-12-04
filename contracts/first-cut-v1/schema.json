@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "AddCaption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 640,
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "x": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "font_id": {
+          "const": "demo-bold",
+          "title": "Font Id",
+          "type": "string"
+        },
+        "size_px": {
+          "maximum": 100,
+          "minimum": 12,
+          "title": "Size Px",
+          "type": "integer"
+        },
+        "type": {
+          "const": "AddCaption",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "start",
+        "end",
+        "x",
+        "y",
+        "font_id",
+        "size_px",
+        "type"
+      ],
+      "title": "AddCaption",
+      "type": "object"
+    },
+    "Audio": {
+      "additionalProperties": false,
+      "properties": {
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mute",
+        "gain_milli"
+      ],
+      "title": "Audio",
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "properties": {
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        },
+        "src_out": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Src Out",
+          "type": "integer"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "audio": {
+          "$ref": "#/$defs/Audio"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src_in",
+        "src_out",
+        "asset_id",
+        "candidate_id",
+        "id",
+        "start",
+        "end",
+        "audio",
+        "evidence_ids",
+        "reason"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "Music": {
+      "additionalProperties": false,
+      "properties": {
+        "mute": {
+          "title": "Mute",
+          "type": "boolean"
+        },
+        "gain_milli": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Gain Milli",
+          "type": "integer"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,96}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "src_in": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Src In",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mute",
+        "gain_milli",
+        "asset_id",
+        "src_in"
+      ],
+      "title": "Music",
+      "type": "object"
+    },
+    "Preferences": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_frames": {
+          "default": 360,
+          "maximum": 900,
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        },
+        "reference_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Id"
+        },
+        "blend": {
+          "default": false,
+          "title": "Blend",
+          "type": "boolean"
+        },
+        "pace": {
+          "default": "reference",
+          "enum": [
+            "reference",
+            "faster",
+            "slower"
+          ],
+          "title": "Pace",
+          "type": "string"
+        },
+        "preferred_hold_frames": {
+          "anyOf": [
+            {
+              "maximum": 900,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Hold Frames"
+        },
+        "include_music": {
+          "default": false,
+          "title": "Include Music",
+          "type": "boolean"
+        },
+        "music_offset": {
+          "default": 0,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Music Offset",
+          "type": "integer"
+        },
+        "music_gain": {
+          "default": 300,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Music Gain",
+          "type": "integer"
+        },
+        "align_pulses": {
+          "default": false,
+          "title": "Align Pulses",
+          "type": "boolean"
+        },
+        "source_audio": {
+          "default": "retain",
+          "enum": [
+            "retain",
+            "mute"
+          ],
+          "title": "Source Audio",
+          "type": "string"
+        },
+        "source_gain": {
+          "default": 1000,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Source Gain",
+          "type": "integer"
+        },
+        "caption": {
+          "default": "",
+          "maxLength": 640,
+          "title": "Caption",
+          "type": "string"
+        },
+        "creative_brief": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Creative Brief",
+          "type": "string"
+        }
+      },
+      "title": "Preferences",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Contract Version",
+      "type": "integer"
+    },
+    "proposal_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "analysis_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,96}$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "bundle_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "profile_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "pipeline": {
+      "title": "Pipeline",
+      "type": "string"
+    },
+    "base_revision": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Base Revision",
+      "type": "integer"
+    },
+    "preferences": {
+      "$ref": "#/$defs/Preferences"
+    },
+    "analysis_brief": {
+      "title": "Analysis Brief",
+      "type": "string"
+    },
+    "planner": {
+      "enum": [
+        "deterministic",
+        "mock_assisted"
+      ],
+      "title": "Planner",
+      "type": "string"
+    },
+    "actual_frames": {
+      "maximum": 900,
+      "minimum": 1,
+      "title": "Actual Frames",
+      "type": "integer"
+    },
+    "available_frames": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Available Frames",
+      "type": "integer"
+    },
+    "decisions": {
+      "items": {
+        "$ref": "#/$defs/Decision"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Decisions",
+      "type": "array"
+    },
+    "music": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Music"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "caption": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AddCaption"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "aligned_cuts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Aligned Cuts"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "unsupported": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "workspace_id",
+    "project_id",
+    "analysis_id",
+    "bundle_id",
+    "profile_id",
+    "pipeline",
+    "base_revision",
+    "preferences",
+    "analysis_brief",
+    "planner",
+    "actual_frames",
+    "available_frames",
+    "decisions",
+    "music",
+    "caption",
+    "aligned_cuts",
+    "warnings",
+    "unsupported"
+  ],
+  "title": "Proposal",
+  "type": "object"
+}

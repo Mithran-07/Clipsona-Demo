@@ -1,0 +1,197 @@
+// Generated from the serialized Pydantic contract by scripts/analysis_schema.py.
+export type CandidateShot = {
+  src_in: number;
+  src_out: number;
+  schema_version: 1;
+  id: string;
+  asset_id: string;
+  registry_version: number;
+  duration_frames: number;
+  visual: Visual;
+  has_audio: boolean;
+  speech_segments: Array<number>;
+  semantic: Array<Semantic>;
+  evidence_ids: Array<string>;
+  origin: "measured";
+  quality: "downsampled_conform";
+};
+export type CanonicalTranscript = {
+  schema_version: 1;
+  asset_id: string;
+  frame_count: number;
+  provider: string;
+  model: string | null;
+  origin: "mocked" | "model_inferred";
+  languages: Array<string>;
+  segments: Array<SpeechSegment>;
+  timing_uncertainty_ms: number | null;
+  unavailable: Array<string>;
+};
+export type EditingStyleProfile = {
+  schema_version: 1;
+  profile_id: string;
+  workspace_id: string;
+  project_id: string;
+  pipeline: string;
+  aggregation_policy: string;
+  created_at: string;
+  reference_ids: Array<string>;
+  reference_digests: Array<string>;
+  references: Array<ReferenceObservation>;
+  pacing: Pacing;
+  visual: Visual;
+  median_spread_frames: number;
+  disagreements: Array<string>;
+  evidence_ids: Array<string>;
+  quality: string;
+  unknown: Array<string>;
+};
+export type Evidence = {
+  src_in: number;
+  src_out: number;
+  id: string;
+  asset_id: string;
+  analyzer: string;
+  version: string;
+  observation: string;
+  origin: "measured" | "model_inferred" | "heuristic" | "mocked" | "unknown";
+  configuration: Record<string, string | number | number>;
+  values: Record<string, string | number | Array<number> | Array<number>>;
+  warning: string | null;
+};
+export type Interval = {
+  src_in: number;
+  src_out: number;
+};
+export type MediaIntelligenceRecord = {
+  duration_seconds: number;
+  schema_version: 1;
+  metadata: MediaRef;
+  master_sha256: string;
+  original_sha256: string;
+  derivative_identity: string;
+  pipeline: string;
+  orientation: "portrait" | "landscape" | "square";
+  boundaries: Array<number>;
+  visual: Visual;
+  candidates: Array<CandidateShot>;
+  audio_activity: Array<Interval>;
+  transcript: CanonicalTranscript | null;
+  exact_duplicate_sources: Array<string>;
+  evidence_ids: Array<string>;
+  unavailable: Array<string>;
+  warnings: Array<string>;
+};
+export type MediaRef = {
+  id: string;
+  kind: "video" | "music";
+  label: string;
+  registry_version: number;
+  frame_count: number;
+  has_audio: boolean;
+  width: number | null;
+  height: number | null;
+};
+export type MusicAnalysis = {
+  duration_seconds: number;
+  rms: number;
+  peak_onset_strength: number;
+  onset_frames: Array<number>;
+  beat_seconds: Array<number>;
+  beat_frames: Array<number>;
+  tempo_bpm: number | null;
+  timing_origin: "detected" | "unknown";
+  warnings: Array<string>;
+  asset_id: string;
+  master_sha256: string;
+  evidence_ids: Array<string>;
+};
+export type Pacing = {
+  durations: Array<number>;
+  shot_count: number;
+  mean_frames: number;
+  median_frames: number;
+  std_frames: number;
+  cuts_per_10s: number;
+};
+export type ReferenceObservation = {
+  metadata: MediaRef;
+  master_sha256: string;
+  duration_seconds: number;
+  boundaries: Array<number>;
+  pacing: Pacing;
+  visual: Visual;
+  rhythm: Rhythm | null;
+  cuts_near_beats: number | null;
+  evidence_ids: Array<string>;
+};
+export type Rhythm = {
+  duration_seconds: number;
+  rms: number;
+  peak_onset_strength: number;
+  onset_frames: Array<number>;
+  beat_seconds: Array<number>;
+  beat_frames: Array<number>;
+  tempo_bpm: number | null;
+  timing_origin: "detected" | "unknown";
+  warnings: Array<string>;
+};
+export type Selection = {
+  references: Array<string>;
+  sources: Array<string>;
+  music: string | null;
+  rights_confirmed: boolean;
+  creative_brief: string;
+  scene_threshold: number;
+  speech_provider: "none" | "fixture";
+  semantic_provider: "none" | "fixture";
+};
+export type Semantic = {
+  src_in: number;
+  src_out: number;
+  asset_id: string;
+  capability: "reference_style" | "description" | "relevance" | "opening_hook" | "narrative_role" | "b_roll" | "repeated_take";
+  text: string;
+  origin: "mocked" | "model_inferred";
+  provider: string;
+  evidence_id: string;
+};
+export type SpeechSegment = {
+  src_in: number;
+  src_out: number;
+  text: string;
+  start_ms: number;
+  end_ms: number;
+  confidence: number | null;
+  language: string | null;
+  speaker: string | null;
+  words: Array<TimedText> | null;
+};
+export type TimedText = {
+  src_in: number;
+  src_out: number;
+  text: string;
+  start_ms: number;
+  end_ms: number;
+  confidence: number | null;
+};
+export type Visual = {
+  motion_mad: number;
+  sharpness_laplacian_variance: number;
+  brightness_mean: number;
+  brightness_p10: number;
+  brightness_p90: number;
+};
+export type AnalysisBundle = {
+  schema_version: 1;
+  bundle_id: string;
+  workspace_id: string;
+  project_id: string;
+  inputs: Selection;
+  profile: EditingStyleProfile;
+  sources: Array<MediaIntelligenceRecord>;
+  music: MusicAnalysis | null;
+  evidence: Array<Evidence>;
+  warnings: Array<string>;
+  limits: Record<string, number>;
+};

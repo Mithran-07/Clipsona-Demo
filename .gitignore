@@ -22,9 +22,16 @@ assets/music/index.json
 # Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/dist-v2/
 
 # OS
 .DS_Store
 
 # Music analysis cache
 assets/music/.cache/
+
+# Private V2 SQLite data and media
+.cutback-v2/
+
+# Opt-in private browser qualification output
+/evidence-local/

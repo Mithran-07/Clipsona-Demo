@@ -1,0 +1,98 @@
+[
+  {
+    "name": "sub-beat-overrun",
+    "path": [
+      "sequence",
+      "0",
+      "src_out"
+    ],
+    "value": 15
+  },
+  {
+    "name": "gap",
+    "path": [
+      "sequence",
+      "1",
+      "start"
+    ],
+    "value": 7
+  },
+  {
+    "name": "overlap",
+    "path": [
+      "sequence",
+      "1",
+      "start"
+    ],
+    "value": 5
+  },
+  {
+    "name": "duplicate",
+    "path": [
+      "sequence",
+      "1",
+      "id"
+    ],
+    "value": "seg_1"
+  },
+  {
+    "name": "unknown-asset",
+    "path": [
+      "sequence",
+      "1",
+      "asset_id"
+    ],
+    "value": "missing"
+  },
+  {
+    "name": "caption-outside",
+    "path": [
+      "captions",
+      "0",
+      "end"
+    ],
+    "value": 37
+  },
+  {
+    "name": "caption-position",
+    "path": [
+      "captions",
+      "0",
+      "y"
+    ],
+    "value": 1001
+  },
+  {
+    "name": "gain",
+    "path": [
+      "sequence",
+      "0",
+      "audio",
+      "gain_milli"
+    ],
+    "value": 1001
+  },
+  {
+    "name": "type",
+    "path": [
+      "sequence",
+      "0",
+      "src_in"
+    ],
+    "value": "0"
+  },
+  {
+    "name": "schema-version",
+    "path": [
+      "schema_version"
+    ],
+    "value": 2
+  },
+  {
+    "name": "unexpected",
+    "path": [
+      "billing_lineage"
+    ],
+    "value": "fake"
+  }
+]
